@@ -65,6 +65,7 @@
       <p class="text-[11px] sm:text-xs text-[var(--muted)] truncate">Học chậm qua 11 câu chuyện chuyển động • 3 chương đầu</p>
     </div>
     <div class="flex items-center gap-1.5 shrink-0">
+      <a href="game.html" class="btn-tap px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-[var(--accent)] text-[var(--accent-fg)] no-underline">🪴 Game</a>
       <button onclick="openPoster()" class="btn-tap px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[var(--card)] border border-[var(--border)]">🗺️ Sơ đồ</button>
       <button onclick="toggleTheme()" id="theme-btn" class="btn-tap px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[var(--card)] border border-[var(--border)]" title="Đổi giao diện Sáng / Đêm sao">🌙</button>
     </div>
@@ -161,13 +162,17 @@
 
 <script>
 // ==================== THEME & MODAL ====================
-function toggleTheme() {
+function applyTheme(goingDark) {
   const html = document.documentElement;
-  const goingDark = !html.classList.contains('dark');
   html.classList.toggle('dark', goingDark);
   html.classList.toggle('light', !goingDark);
   document.getElementById('theme-btn').textContent = goingDark ? '☀️' : '🌙';
+  localStorage.setItem('hoa11_theme', goingDark ? 'dark' : 'light');
 }
+function toggleTheme() {
+  applyTheme(!document.documentElement.classList.contains('dark'));
+}
+if (localStorage.getItem('hoa11_theme') === 'dark') applyTheme(true);
 function openPoster() { document.getElementById('poster-modal').classList.remove('hidden'); }
 function closePoster() { document.getElementById('poster-modal').classList.add('hidden'); }
 
