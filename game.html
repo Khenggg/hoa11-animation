@@ -58,7 +58,7 @@
       font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif;
     }
     canvas { display: block; width: 100%; height: 100%; }
-    .btn-tap { transition: transform 0.12s ease, opacity 0.15s ease, background-color 0.15s ease; }
+    .btn-tap { transition: transform 0.12s ease, opacity 0.15s ease; }
     .btn-tap:active { transform: scale(0.97); }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -1883,8 +1883,8 @@ function drawQuestionVisual() {
     ctx.stroke();
 
     if (v === 'ir_alcohol') {
-      fitText(ctx, '~3350 (tù rộng)', mapX(3320), mapY(26), 110, 11, 'center', warm, '700');
-      fitText(ctx, '1700: Phẳng (không C=O)', mapX(1700), mapY(72), 140, 10.5, 'center', accent, '700');
+      fitText(ctx, '~3350 (tù rộng)', mapX(3320), mapY(26), 108, 10.5, 'center', warm, '700');
+      fitText(ctx, '1700: Phẳng (không C=O)', mapX(2020), mapY(72), 118, 10, 'center', accent, '700');
     } else {
       fitText(ctx, '1731 (nhọn sâu)', mapX(1731), padT - 6, 120, 11, 'center', warm, '700');
       fitText(ctx, '2825/2725', mapX(2770), mapY(42), 80, 10.5, 'center', lav, '700');
