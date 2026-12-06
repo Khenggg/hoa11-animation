@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Khu Vườn Giả Kim — Game Bài Tập Hóa 11 (Chương 1–3)</title>
+  <title>Khu Vườn Giả Kim — 180 Bài Tập Hóa 11 (Chương 1–3)</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪴</text></svg>" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
@@ -80,17 +80,17 @@
 <div class="w-full max-w-xl mx-auto space-y-3 min-w-0 pb-8">
 
   <!-- Top Header -->
-  <header class="flex items-center justify-between gap-2 pb-2.5 border-b border-[var(--border)]">
-    <div class="min-w-0 flex items-center gap-2">
+  <header class="flex items-center justify-between gap-1.5 pb-2.5 border-b border-[var(--border)]">
+    <div class="min-w-0 flex items-center gap-1.5">
       <button onclick="goHome()" class="btn-tap text-left min-w-0">
-        <h1 class="text-base sm:text-lg font-extrabold tracking-tight truncate flex items-center gap-1.5">
+        <h1 class="text-[15px] sm:text-lg font-extrabold tracking-tight truncate flex items-center gap-1">
           <span>🪴</span><span>Khu Vườn Giả Kim</span>
         </h1>
-        <p class="text-[11px] text-[var(--muted)] truncate">Bài tập Tập 1 (Chương 1–3) • Học êm gu INFP</p>
+        <p class="text-[11px] text-[var(--muted)] truncate">180 bài tập Tập 1 (Chương 1–3) • Chia chặng nhỏ êm dịu</p>
       </button>
     </div>
-    <div class="flex items-center gap-1.5 shrink-0">
-      <a href="index.html" class="btn-tap px-2.5 py-1.5 rounded-xl text-xs font-bold bg-[var(--card)] border border-[var(--border)] text-[var(--fg)] no-underline">🌿 Xem Bài</a>
+    <div class="flex items-center gap-1 shrink-0">
+      <a href="index.html" class="btn-tap px-2 py-1.5 rounded-xl text-xs font-bold bg-[var(--card)] border border-[var(--border)] text-[var(--fg)] no-underline">🌿 Xem Bài</a>
       <button onclick="toggleSound()" id="sound-btn" class="btn-tap px-2 py-1.5 rounded-xl text-xs font-bold bg-[var(--card)] border border-[var(--border)]" title="Âm thanh chuông nhẹ">🔔</button>
       <button onclick="toggleTheme()" id="theme-btn" class="btn-tap px-2 py-1.5 rounded-xl text-xs font-bold bg-[var(--card)] border border-[var(--border)]" title="Đổi Sáng / Đêm sao">🌙</button>
     </div>
@@ -106,23 +106,26 @@
           <div class="text-xs font-extrabold flex items-center gap-1.5">
             <span>✨ Nhà Kính Của Bạn</span>
           </div>
-          <div class="text-[11px] text-[var(--muted)] italic truncate" id="garden-whisper">Mỗi bài hoàn thành sẽ gieo thêm một mầm hoa hóa học...</div>
+          <div class="text-[11px] text-[var(--muted)] italic truncate" id="garden-whisper">Mỗi chặng hoàn thành sẽ nuôi cây lớn thêm một bậc...</div>
         </div>
-        <div class="flex items-center gap-1.5 shrink-0">
-          <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[var(--accent-soft)] text-[var(--accent)]" id="stat-dew">💧 0</span>
-          <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[var(--lav-soft)] text-[var(--lav)]" id="stat-bloom">🌸 0/12</span>
+        <div class="flex items-center gap-1 shrink-0">
+          <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[var(--accent-soft)] text-[var(--accent)]" id="stat-solved">📖 0/180</span>
+          <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[var(--lav-soft)] text-[var(--lav)]" id="stat-dew">💧 0</span>
         </div>
       </div>
-      <div class="relative w-full h-[170px] sm:h-[195px]">
+      <div class="relative w-full h-[168px] sm:h-[192px]">
         <canvas id="garden-canvas"></canvas>
       </div>
       <!-- Quick Cozy Actions -->
-      <div class="px-3 py-2.5 border-t border-[var(--border)] bg-[var(--soft)] grid grid-cols-2 gap-2">
-        <button onclick="startChillShuffle()" class="btn-tap min-h-[42px] px-3 py-2 rounded-xl text-xs font-bold bg-[var(--accent)] text-[var(--accent-fg)] flex items-center justify-center gap-1.5">
-          <span>🍃</span><span>Chơi Thong Thả (5 câu)</span>
+      <div class="px-3 py-2.5 border-t border-[var(--border)] bg-[var(--soft)] grid grid-cols-3 gap-1.5">
+        <button onclick="startChillShuffle(5, null)" class="btn-tap min-h-[42px] px-2 py-2 rounded-xl text-[11px] sm:text-xs font-bold bg-[var(--accent)] text-[var(--accent-fg)] flex items-center justify-center gap-1">
+          <span>🍃</span><span>5 câu ngẫu</span>
         </button>
-        <button onclick="openJournal()" class="btn-tap min-h-[42px] px-3 py-2 rounded-xl text-xs font-bold bg-[var(--card)] border border-[var(--border)] flex items-center justify-center gap-1.5">
-          <span>🔖</span><span>Sổ Ôn Lại (<span id="journal-count">0</span>)</span>
+        <button onclick="startChillShuffle(10, currentRealm)" class="btn-tap min-h-[42px] px-2 py-2 rounded-xl text-[11px] sm:text-xs font-bold bg-[var(--card)] border border-[var(--border)] flex items-center justify-center gap-1">
+          <span>🎲</span><span>10 câu Ch.<span id="shuffle-ch-num">1</span></span>
+        </button>
+        <button onclick="openJournal()" class="btn-tap min-h-[42px] px-2 py-2 rounded-xl text-[11px] sm:text-xs font-bold bg-[var(--card)] border border-[var(--border)] flex items-center justify-center gap-1">
+          <span>🔖</span><span>Ôn (<span id="journal-count">0</span>)</span>
         </button>
       </div>
     </div>
@@ -131,15 +134,15 @@
     <div class="grid grid-cols-3 gap-1.5">
       <button onclick="selectRealm(0)" id="realm-tab-0" class="btn-tap py-2.5 px-2 rounded-xl text-xs font-bold border text-center leading-tight">
         <div>⚖️ Chương 1</div>
-        <div class="text-[10px] font-medium opacity-80 mt-0.5 truncate" id="realm-prog-0">0/9 câu</div>
+        <div class="text-[10px] font-medium opacity-80 mt-0.5 truncate" id="realm-prog-0">0/45 câu</div>
       </button>
       <button onclick="selectRealm(1)" id="realm-tab-1" class="btn-tap py-2.5 px-2 rounded-xl text-xs font-bold border text-center leading-tight">
         <div>☁️ Chương 2</div>
-        <div class="text-[10px] font-medium opacity-80 mt-0.5 truncate" id="realm-prog-1">0/15 câu</div>
+        <div class="text-[10px] font-medium opacity-80 mt-0.5 truncate" id="realm-prog-1">0/75 câu</div>
       </button>
       <button onclick="selectRealm(2)" id="realm-tab-2" class="btn-tap py-2.5 px-2 rounded-xl text-xs font-bold border text-center leading-tight">
         <div>🌸 Chương 3</div>
-        <div class="text-[10px] font-medium opacity-80 mt-0.5 truncate" id="realm-prog-2">0/12 câu</div>
+        <div class="text-[10px] font-medium opacity-80 mt-0.5 truncate" id="realm-prog-2">0/60 câu</div>
       </button>
     </div>
 
@@ -152,12 +155,12 @@
       </div>
     </div>
 
-    <!-- Lesson Quest List -->
+    <!-- Lesson Quest List (with 3 cozy Stage buttons each!) -->
     <div id="lesson-list" class="space-y-2.5"></div>
 
     <!-- Gentle Footer Note -->
     <div class="text-center text-[11px] text-[var(--muted)] pt-1 space-y-1">
-      <p>Không đồng hồ bấm giờ • Không trừ tim • Sai có gợi ý dịu dàng 🌿</p>
+      <p>180 câu Tập 1 chia nhỏ 5 câu/chặng • Không đồng hồ • Không trừ tim 🌿</p>
       <button onclick="confirmReset()" class="underline opacity-70 hover:opacity-100 text-[11px]">Trồng lại khu vườn từ đầu</button>
     </div>
   </section>
@@ -168,14 +171,14 @@
     <!-- Top Quest Progress Bar -->
     <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl px-3.5 py-2.5 space-y-2">
       <div class="flex items-center justify-between gap-2">
-        <button onclick="goHome()" class="btn-tap text-xs font-bold text-[var(--muted)] flex items-center gap-1">
+        <button onclick="goHome()" class="btn-tap text-xs font-bold text-[var(--muted)] flex items-center gap-1 shrink-0">
           <span>◀</span><span>Khu vườn</span>
         </button>
         <div class="text-xs font-extrabold truncate text-center flex-1" id="play-header-title">Bài 1</div>
-        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[var(--soft)] border border-[var(--border)] shrink-0" id="play-counter">1 / 3</span>
+        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[var(--soft)] border border-[var(--border)] shrink-0" id="play-counter">1 / 5</span>
       </div>
       <div class="w-full h-1.5 rounded-full bg-[var(--soft)] overflow-hidden">
-        <div id="play-progress-fill" class="h-full rounded-full transition-all duration-300" style="width: 33%; background: var(--accent);"></div>
+        <div id="play-progress-fill" class="h-full rounded-full transition-all duration-300" style="width: 20%; background: var(--accent);"></div>
       </div>
     </div>
 
@@ -197,7 +200,7 @@
         <p id="q-story" class="text-xs italic text-[var(--muted)] leading-relaxed pt-0.5"></p>
       </div>
 
-      <!-- Optional Interactive Visual Canvas (for IR / MS / Bulb / Titration / Bonds / Extraction) -->
+      <!-- Optional Interactive Visual Canvas -->
       <div id="q-visual-wrap" class="hidden px-3.5 pt-2">
         <div class="w-full h-[180px] sm:h-[205px] rounded-xl border border-[var(--border)] overflow-hidden bg-[var(--bg)]">
           <canvas id="q-canvas"></canvas>
@@ -232,28 +235,28 @@
     </main>
   </section>
 
-  <!-- ==================== COMPLETE MODAL / VIEW ==================== -->
+  <!-- ==================== COMPLETE VIEW ==================== -->
   <section id="view-complete" class="hidden fade-slide">
     <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 text-center space-y-4 shadow-sm">
       <div class="text-5xl float-slow" id="comp-emoji">🌸</div>
       <div class="space-y-1">
-        <h2 class="text-lg font-extrabold" id="comp-title">Mầm hoa mới đã nở!</h2>
+        <h2 class="text-lg font-extrabold" id="comp-title">Chặng mới hoàn thành!</h2>
         <p class="text-xs sm:text-sm text-[var(--muted)] leading-relaxed" id="comp-msg"></p>
       </div>
       <div class="grid grid-cols-2 gap-2 max-w-xs mx-auto">
         <div class="p-3 rounded-xl bg-[var(--accent-soft)]">
-          <div class="text-lg font-extrabold text-[var(--accent)]" id="comp-score">3/3</div>
+          <div class="text-lg font-extrabold text-[var(--accent)]" id="comp-score">5/5</div>
           <div class="text-[11px] text-[var(--muted)]">Hoàn thành êm ái</div>
         </div>
         <div class="p-3 rounded-xl bg-[var(--lav-soft)]">
-          <div class="text-lg font-extrabold text-[var(--lav)]" id="comp-dew">+30 💧</div>
+          <div class="text-lg font-extrabold text-[var(--lav)]" id="comp-dew">+60 💧</div>
           <div class="text-[11px] text-[var(--muted)]">Giọt sương tri thức</div>
         </div>
       </div>
       <div id="comp-plant-badge" class="inline-block px-3.5 py-1.5 rounded-full text-xs font-bold bg-[var(--warm-soft)] text-[var(--warm)]"></div>
       <div class="grid grid-cols-2 gap-2 pt-2">
         <button onclick="goHome()" class="btn-tap min-h-[44px] py-2.5 px-3 rounded-xl text-xs font-bold bg-[var(--soft)] border border-[var(--border)]">🪴 Về Nhà Kính</button>
-        <button onclick="playNextLesson()" id="comp-next-btn" class="btn-tap min-h-[44px] py-2.5 px-3 rounded-xl text-xs font-bold bg-[var(--accent)] text-[var(--accent-fg)]">Bài tiếp theo ▶</button>
+        <button onclick="playNextStage()" id="comp-next-btn" class="btn-tap min-h-[44px] py-2.5 px-3 rounded-xl text-xs font-bold bg-[var(--accent)] text-[var(--accent-fg)]">Chặng tiếp theo ▶</button>
       </div>
     </div>
   </section>
@@ -272,10 +275,11 @@
 
 </div>
 
+<script src="questions-data.js"></script>
 <script>
 // ==================== THEME & SOFT AUDIO ====================
 const THEME_KEY = 'hoa11_theme';
-const SAVE_KEY = 'hoa11_infp_garden_v1';
+const SAVE_KEY = 'hoa11_infp_garden_v2';
 
 function applyTheme(dark) {
   document.documentElement.classList.toggle('dark', dark);
@@ -327,629 +331,14 @@ function playChime(kind) {
   } catch (e) {}
 }
 
-// ==================== REALMS & 12 LESSONS (TẬP 1: CHƯƠNG 1–3) ====================
-const REALMS = [
-  {
-    id: 0, name: 'Thung Lũng Cân Bằng', chapter: 'Chương 1: Cân bằng hóa học',
-    spirit: 'Lina', icon: '🧚‍♀️', colorVar: '--accent', softVar: '--accent-soft',
-    desc: 'Lina sẽ đồng hành cùng bạn lắng nghe nhịp thở hai chiều của cân bằng hóa học, ánh đèn điện li, pH và bảo toàn điện tích.'
-  },
-  {
-    id: 1, name: 'Bầu Trời Sấm Sét & Núi Lửa', chapter: 'Chương 2: Nitrogen – Sulfur',
-    spirit: 'Sora', icon: '🦊', colorVar: '--sky', softVar: '--sky-soft',
-    desc: 'Cùng Sora khám phá tia sét đánh thức N₂, đài phun nước hồng NH₃, mưa acid, tinh thể vàng S₈ và sức mạnh của H₂SO₄ đặc.'
-  },
-  {
-    id: 2, name: 'Xưởng Hương Hoa Hữu Cơ', chapter: 'Chương 3: Đại cương Hữu cơ',
-    spirit: 'Mori', icon: '🦌', colorVar: '--lav', softVar: '--lav-soft',
-    desc: 'Bước vào xưởng tinh dầu của Mori: giải mã sóng phổ IR, 4 phép tách chất, cân phân tử khối trên phổ MS và xếp hình đồng phân.'
-  }
-];
-
-const LESSONS = [
-  { id: 1,  realm: 0, title: 'Bài 1: Khái niệm cân bằng hóa học',     sub: 'Thuận nghịch, Le Chatelier & tính Kc',     plant: '🌿 Dương xỉ Cân Bằng',    plantColor: '#5b9e78' },
-  { id: 2,  realm: 0, title: 'Bài 2: Dung dịch nước (Lý thuyết)',     sub: 'Điện li, bóng đèn, pH & chuẩn độ',        plant: '💡 Hoa Chuông Ánh Sáng',  plantColor: '#e5a93c' },
-  { id: 3,  realm: 0, title: 'Bài 3: Dung dịch nước (Bài tập)',       sub: 'Bảo toàn điện tích & tính pH pha trộn',   plant: '💧 Sen Đá Pha Lê',        plantColor: '#5596c7' },
-  { id: 4,  realm: 1, title: 'Bài 4: Đơn chất Nitrogen (N₂)',         sub: 'Liên kết ba 945 kJ/mol, sét & số oxh',    plant: '⚡ Hoa Sét Lam',          plantColor: '#6987d6' },
-  { id: 5,  realm: 1, title: 'Bài 5: Ammonia & Muối Ammonium',        sub: 'Liên kết H, tính base yếu & nhận NH₄⁺',   plant: '🌺 Cẩm Tú Cầu Hồng',      plantColor: '#d97795' },
-  { id: 6,  realm: 1, title: 'Bài 6: NOₓ, HNO₃, Mưa acid & Phú dưỡng',sub: 'pH < 5,6, tảo nở hoa & cân bằng Fe+HNO₃', plant: '🌧️ Mầm Mưa Ngọc',         plantColor: '#59a69d' },
-  { id: 7,  realm: 1, title: 'Bài 7: Sulfur & Sulfur dioxide',        sub: 'Xử lí thủy ngân vỡ, S₈ & SO₂ oxi hóa',    plant: '🌻 Tinh Thể Hoàng Kim',   plantColor: '#e0b238' },
-  { id: 8,  realm: 1, title: 'Bài 8: Sulfuric acid & Muối Sulfate',   sub: 'Pha loãng an toàn, háo nước & BaSO₄',     plant: '🔥 Xương Rồng Lửa',       plantColor: '#d97757' },
-  { id: 9,  realm: 2, title: 'Bài 9: Hợp chất hữu cơ & Phổ IR',       sub: 'Bẫy chất vô cơ & đọc đỉnh 1700/3300',     plant: '🌷 Hoa Hồng Phổ Sóng',    plantColor: '#c96c8c' },
-  { id: 10, realm: 2, title: 'Bài 10: Tách biệt & Tinh chế',          sub: 'Chưng cất, chiết bromine, kết tinh, sắc kí', plant: '🧪 Lọ Tinh Dầu Oải Hương', plantColor: '#8d7bc4' },
-  { id: 11, realm: 2, title: 'Bài 11: CTPT & Phổ khối lượng (MS)',    sub: 'Đọc đỉnh [M⁺], CTĐGN & tìm CTPT Acetone', plant: '🦋 Lan Bướm Phổ Khối',    plantColor: '#7697d1' },
-  { id: 12, realm: 2, title: 'Bài 12: Cấu tạo, Đồng đẳng & Đồng phân',sub: 'Hóa trị IV của C, đồng phân & đồng đẳng', plant: '🌸 Anh Đào Mạch Nhánh',   plantColor: '#e592a5' }
-];
-
-// ==================== 36 CURATED EXERCISES FROM TẬP 1 (CHƯƠNG 1–3) ====================
-const QUESTIONS = [
-  // ---------- BÀI 1 ----------
-  {
-    id: 'b1_q1', lesson: 1, type: 'sort',
-    source: '📘 Tập 1 • Bài 1 • NAP 6 & 7',
-    story: 'Lina đang phân loại những dòng suối hóa học trong thung lũng: dòng nào chảy mãi một hướng, dòng nào biết chảy ngược về nguồn?',
-    prompt: 'Chạm chọn từng phương trình thuộc loại <b>Phản ứng thuận nghịch (⇌)</b> hay <b>Phản ứng một chiều (→)</b> nhé:',
-    buckets: ['Thuận nghịch (⇌)', 'Một chiều (→)'],
-    items: [
-      { label: 'NaOH + HCl → NaCl + H₂O', bucket: 1, note: 'Trung hòa acid mạnh + base mạnh xảy ra hoàn toàn 1 chiều.' },
-      { label: 'N₂ + 3H₂ ⇌ 2NH₃', bucket: 0, note: 'Tổng hợp ammonia xảy ra đồng thời 2 chiều.' },
-      { label: 'H₂ + I₂ ⇌ 2HI', bucket: 0, note: 'Phản ứng thuận nghịch kinh điển trong bình kín.' },
-      { label: '2KClO₃ → 2KCl + 3O₂', bucket: 1, note: 'Nhiệt phân KClO₃ có xúc tác là phản ứng 1 chiều.' },
-      { label: 'H₂O + CO₂ ⇌ H₂CO₃', bucket: 0, note: 'H₂CO₃ không bền, tự phân hủy ngược lại thành H₂O + CO₂.' },
-      { label: 'Mg + H₂SO₄ → MgSO₄ + H₂', bucket: 1, note: 'Kim loại tan trong acid loãng sinh H₂ thoát ra — 1 chiều.' }
-    ],
-    hint: 'Nhìn dấu mũi tên hoặc nhớ: phản ứng có khí thoát hẳn ra ngoài / trung hòa acid-base mạnh là một chiều; tổng hợp NH₃, HI, H₂CO₃ là thuận nghịch.',
-    explain: 'Phản ứng <b>thuận nghịch</b> xảy ra đồng thời theo hai chiều trái ngược trong cùng điều kiện (không hoàn toàn), biểu diễn bằng mũi tên <b>⇌</b>. Phản ứng <b>một chiều</b> chỉ đi từ chất đầu sang sản phẩm (→).',
-    tip: '💡 Mẹo Thầy NAP: Trong trạng thái cân bằng động, v(thuận) = v(nghịch), phản ứng KHÔNG dừng lại và nồng độ các chất giữ không đổi (không bắt buộc bằng nhau).'
-  },
-  {
-    id: 'b1_q2', lesson: 1, type: 'tf4', visual: 'haber',
-    source: '📘 Tập 1 • Bài 1 • NAP 43',
-    story: 'Lina mở bản vẽ lò tổng hợp ammonia: N₂(g) + 3H₂(g) ⇌ 2NH₃(g) có ΔᵣH°₂₉₈ < 0. Thử thẩm định từng nhận định xem đâu là sự thật!',
-    prompt: 'Xét cân bằng: <b>N₂(g) + 3H₂(g) ⇌ 2NH₃(g)</b> (ΔᵣH°₂₉₈ < 0). Chọn <b>Đúng</b> hoặc <b>Sai</b> cho từng phát biểu:',
-    statements: [
-      { text: 'a. Phản ứng trên là phản ứng thu nhiệt.', ans: false, why: 'ΔᵣH°₂₉₈ < 0 nghĩa là chiều thuận TỎA nhiệt (không phải thu nhiệt!).' },
-      { text: 'b. Nếu tăng áp suất, cân bằng chuyển dịch theo chiều thuận.', ans: true, why: 'Trái có 1 + 3 = 4 mol khí > Phải có 2 mol khí → tăng P chạy về phía ít mol khí hơn = chiều thuận.' },
-      { text: 'c. Giảm nhiệt độ xuống càng thấp thì hiệu suất cân bằng càng cao.', ans: true, why: 'Thần chú "Tăng THU – Giảm TỎA": giảm T chạy theo chiều tỏa nhiệt (chiều thuận) → hiệu suất tăng.' },
-      { text: 'd. Các yếu tố ảnh hưởng đến cân bằng trên là nồng độ, nhiệt độ và áp suất.', ans: true, why: 'Chỉ 3 yếu tố nồng độ, nhiệt độ, áp suất làm chuyển dịch cân bằng (xúc tác thì KHÔNG!).' }
-    ],
-    hint: 'Nhớ 2 thần chú: ΔH < 0 là TỎA nhiệt ("Tăng THU – Giảm TỎA"), và tăng áp suất chạy về phía ÍT mol khí hơn.',
-    explain: '• <b>a Sai</b>: ΔH < 0 là phản ứng tỏa nhiệt.<br>• <b>b Đúng</b>: 4 mol khí → 2 mol khí, tăng P dịch chuyển chiều thuận.<br>• <b>c Đúng</b>: Giảm T → chiều tỏa nhiệt (thuận) → hiệu suất cao hơn.<br>• <b>d Đúng</b>: Xúc tác và diện tích bề mặt KHÔNG làm chuyển dịch cân bằng.',
-    tip: '💡 Bẫy hay gặp: Chất xúc tác chỉ giúp đạt cân bằng nhanh hơn, KHÔNG làm chuyển dịch cân bằng và KHÔNG đổi Kc!'
-  },
-  {
-    id: 'b1_q3', lesson: 1, type: 'calc',
-    source: '📘 Tập 1 • Bài 1 • Ví dụ 5',
-    story: 'Một bình thủy tinh 1 lít chứa sẵn khí SO₂ và O₂. Lina nhờ bạn lập bảng 3 dòng để tìm con số hằng số cân bằng Kc bí mật!',
-    prompt: 'Cho <b>0,4 mol SO₂</b> và <b>0,6 mol O₂</b> vào bình kín dung tích <b>1 L</b> (nhiệt độ không đổi):<br><b>2SO₂(g) + O₂(g) ⇌ 2SO₃(g)</b><br>Khi đạt cân bằng, lượng SO₃ trong bình là <b>0,3 mol</b>. Tính hằng số cân bằng <b>Kc</b>:',
-    answer: 20, tolerance: 0.05, unit: '',
-    quickChoices: ['10', '15', '20', '45'],
-    hint: 'Bình 1 L nên nồng độ = số mol. Tạo 0,3 mol SO₃ theo tỉ lệ 2:1:2 → SO₂ phản ứng 0,3 mol (còn 0,1), O₂ phản ứng 0,15 mol (còn 0,45). Sau đó lấy [SO₃]² / ([SO₂]²·[O₂]).',
-    explain: '<b>Bảng 3 dòng (V = 1 L → C = n):</b><br>• Ban đầu: [SO₂] = 0,4 ; [O₂] = 0,6 ; [SO₃] = 0<br>• Phản ứng (2:1:2): 0,3 ; 0,15 ; 0,3<br>• Cân bằng: [SO₂] = 0,1 ; [O₂] = 0,45 ; [SO₃] = 0,3<br><b>Thay vào công thức:</b> Kc = 0,3² / (0,1² × 0,45) = 0,09 / 0,0045 = <b>20</b>.',
-    tip: '💡 Mẹo viết Kc trong 3 giây: BÊN PHẢI chia BÊN TRÁI, hệ số đưa lên làm SỐ MŨ, và nhớ BỎ chất rắn (s)!'
-  },
-
-  // ---------- BÀI 2 ----------
-  {
-    id: 'b2_q1', lesson: 2, type: 'mcq', visual: 'bulbs',
-    source: '📘 Tập 1 • Bài 2 • NAP 71',
-    story: 'Trong góc tối của nhà kính, Lina cắm 3 chiếc bóng đèn vào 3 cốc dung dịch X, Y, Z. Nhìn ánh đèn phát sáng để đoán tên chất nhé!',
-    prompt: 'Quan sát thí nghiệm thử tính dẫn điện (<b>X: Không sáng • Y: Sáng mạnh • Z: Sáng yếu</b>). Bộ 3 dung dịch X, Y, Z tương ứng hợp lí nhất là:',
-    options: [
-      'X: Saccharose (đường) • Y: HCl • Z: CH₃COOH',
-      'X: HCl • Y: Saccharose • Z: CH₃COOH',
-      'X: CH₃COOH • Y: HCl • Z: NaCl',
-      'X: NaCl • Y: CH₃COOH • Z: Glucose'
-    ],
-    correct: 0,
-    hint: 'Đèn sáng nhờ ion tự do! Không có ion → tắt ngủm; nhiều ion (điện li mạnh) → sáng rực; ít ion (điện li yếu) → sáng mờ.',
-    explain: '• <b>X (Không sáng)</b>: Saccharose là chất không điện li, không tạo ion.<br>• <b>Y (Sáng mạnh)</b>: HCl là acid mạnh, điện li hoàn toàn (→) tạo nhiều ion H⁺ và Cl⁻.<br>• <b>Z (Sáng yếu)</b>: CH₃COOH là acid yếu, chỉ điện li một phần (⇌) nên ít ion.',
-    tip: '💡 Mẹo nhớ chất KHÔNG điện li hay ra thi: Đường (saccharose, glucose) và Rượu (ethanol C₂H₅OH).'
-  },
-  {
-    id: 'b2_q2', lesson: 2, type: 'sort',
-    source: '📘 Tập 1 • Bài 2 • NAP 8, 9 & 55',
-    story: 'Lina có 6 lọ thủy tinh trước mặt. Hãy giúp cô ấy tách xem chất nào khi hòa tan vào nước tạo ra ion (chất điện li), chất nào giữ nguyên phân tử!',
-    prompt: 'Phân loại nhanh 6 chất sau thành <b>Chất điện li</b> hoặc <b>Không điện li</b>:',
-    buckets: ['Chất điện li ⚡', 'Không điện li 🫧'],
-    items: [
-      { label: 'H₂SO₄ (Sulfuric acid)', bucket: 0, note: 'Acid mạnh → điện li mạnh.' },
-      { label: 'C₂H₅OH (Ethanol)', bucket: 1, note: 'Rượu ethylic không phân li ra ion.' },
-      { label: 'NaOH (Sodium hydroxide)', bucket: 0, note: 'Base mạnh (kiềm) → điện li mạnh.' },
-      { label: 'C₁₂H₂₂O₁₁ (Saccharose)', bucket: 1, note: 'Đường mía không dẫn điện.' },
-      { label: 'CH₃COOH (Acetic acid)', bucket: 0, note: 'Tuy yếu nhưng vẫn là chất điện li (điện li yếu)!' },
-      { label: 'C₆H₁₂O₆ (Glucose)', bucket: 1, note: 'Đường nho là chất không điện li.' }
-    ],
-    hint: 'Acid, Base, Muối tan đều là chất điện li (dù mạnh hay yếu!). Còn đường và rượu là chất không điện li.',
-    explain: '<b>Chất điện li</b> gồm các acid, base và hầu hết muối tan (H₂SO₄, NaOH là điện li mạnh; CH₃COOH là điện li yếu). <b>Chất không điện li</b> quen thuộc nhất là rượu (C₂H₅OH) và các loại đường (glucose, saccharose).',
-    tip: '💡 Bẫy NAP 55: Đừng quên CH₃COOH hay HF tuy yếu nhưng VẪN được tính là chất điện li khi đề hỏi "số chất điện li"!'
-  },
-  {
-    id: 'b2_q3', lesson: 2, type: 'tf4', visual: 'titration',
-    source: '📘 Tập 1 • Bài 2 • NAP 70',
-    story: 'Trên bàn thí nghiệm là ống burette chứa H₂SO₄ 0,1 M đang nhỏ từng giọt xuống bình tam giác chứa 25 mL KOH 0,5 M pha phenolphthalein màu hồng phấn...',
-    prompt: 'Xét thí nghiệm chuẩn độ <b>25 mL KOH 0,5 M</b> (có phenolphthalein) bằng dung dịch <b>H₂SO₄ 0,1 M</b> trên burette. Đánh giá 4 phát biểu:',
-    statements: [
-      { text: 'a. Tại điểm tương đương, dung dịch chuyển từ màu hồng sang không màu.', ans: true, why: 'Ban đầu bình chứa KOH (base) + phenolphthalein nên có màu hồng; khi acid trung hòa vừa đủ (pH = 7) thì mất màu hồng.' },
-      { text: 'b. Khi chuẩn độ, cần mở khóa nhỏ thật nhanh acid vào bình tam giác.', ans: false, why: 'Phải nhỏ TỪ TỪ TỪNG GIỌT và lắc đều bình để dừng đúng điểm tương đương, nhỏ nhanh sẽ bị quá tay!' },
-      { text: 'c. Cần lặp lại phép chuẩn độ ít nhất 2 lần và tính giá trị trung bình thể tích.', ans: true, why: 'Lặp lại 2–3 lần lấy trung bình giúp giảm tối đa sai số thực nghiệm.' },
-      { text: 'd. Thể tích dung dịch H₂SO₄ 0,1 M cần dùng để trung hòa vừa đủ là 62,5 mL.', ans: true, why: 'n(OH⁻) = 0,025 × 0,5 = 0,0125 mol. H₂SO₄ có 2 H⁺ → n(H⁺) = 2 × 0,1 × V = 0,0125 → V = 0,0625 L = 62,5 mL!' }
-    ],
-    hint: 'Chú ý H₂SO₄ có tới 2 nguyên tử H⁺! Vì vậy 2 × C(H₂SO₄) × V(H₂SO₄) = C(KOH) × V(KOH).',
-    explain: '• <b>a Đúng</b>: Phenolphthalein hồng trong base → không màu khi trung hòa.<br>• <b>b Sai</b>: Luôn phải nhỏ từ từ từng giọt.<br>• <b>c Đúng</b>: Quy tắc thực hành chuẩn độ chuẩn.<br>• <b>d Đúng</b>: 2 × 0,1 × V = 0,5 × 25 ⇒ V = 12,5 / 0,2 = <b>62,5 mL</b>.',
-    tip: '💡 Cẩn thận hệ số 2 của H₂SO₄ và Ba(OH)₂ khi dùng công thức chuẩn độ: n(H⁺) = n(OH⁻)!'
-  },
-
-  // ---------- BÀI 3 ----------
-  {
-    id: 'b3_q1', lesson: 3, type: 'calc',
-    source: '📘 Tập 1 • Bài 3 • NAP 5',
-    story: 'Mọi dung dịch trong tự nhiên đều yêu sự công bằng: tổng điện tích dương (+) luôn cân bằng tuyệt đối với tổng điện tích âm (−).',
-    prompt: 'Một dung dịch chứa 4 ion với thành phần: <b>0,01 mol Na⁺</b>; <b>0,02 mol Mg²⁺</b>; <b>0,015 mol SO₄²⁻</b> và <b>x mol Cl⁻</b>.<br>Áp dụng Bảo toàn điện tích, tìm giá trị của <b>x</b>:',
-    answer: 0.02, tolerance: 0.001, unit: 'mol',
-    quickChoices: ['0.015', '0.02', '0.035', '0.01'],
-    hint: 'Lấy số mol nhân trị tuyệt đối điện tích rồi cho Tổng (+) = Tổng (−): 0,01×1 + 0,02×2 = 0,015×2 + x×1.',
-    explain: '<b>Định luật Bảo toàn điện tích:</b><br>• Tổng mol điện tích dương = 0,01 × 1 + 0,02 × 2 = 0,05 mol.<br>• Tổng mol điện tích âm = 0,015 × 2 + x × 1 = 0,03 + x.<br>• Suy ra: 0,03 + x = 0,05 ⇒ <b>x = 0,02 mol</b>.',
-    tip: '💡 Mẹo Thầy NAP: Bảo toàn điện tích là vũ khí số 1 của Chương 1 — chỉ cần không quên nhân hệ số 2 cho Mg²⁺, Ca²⁺, SO₄²⁻, CO₃²⁻!'
-  },
-  {
-    id: 'b3_q2', lesson: 3, type: 'calc',
-    source: '📘 Tập 1 • Bài 3 • Ví dụ 6',
-    story: 'Lina muốn làm dịu một bình nước acid có pH = 4 bằng cách rót thêm nước cất vào để pH tăng nhẹ lên 5. Cần rót thêm bao nhiêu nước nhỉ?',
-    prompt: 'Có <b>V₁ lít</b> dung dịch acid mạnh có <b>pH = 4</b>. Thêm <b>V₂ lít</b> nước cất vào để thu được dung dịch có <b>pH = 5</b>.<br>Hỏi <b>V₂ gấp bao nhiêu lần V₁</b>? (Cẩn thận bẫy số 10!)',
-    answer: 9, tolerance: 0.05, unit: 'lần',
-    quickChoices: ['10', '9', '8', '7'],
-    hint: 'pH tăng thêm 1 đơn vị (4 → 5) nghĩa là [H⁺] giảm 10 lần ⇒ TỔNG thể tích (V₁ + V₂) = 10·V₁. Đề hỏi V₂ chứ không hỏi tổng thể tích!',
-    explain: '• Ban đầu: pH = 4 ⇒ [H⁺]₁ = 10⁻⁴ M.<br>• Sau pha loãng: pH = 5 ⇒ [H⁺]₂ = 10⁻⁵ M (giảm 10 lần).<br>• Vì số mol H⁺ không đổi: V(sau) = 10·V₁ ⇔ V₁ + V₂ = 10·V₁ ⇒ <b>V₂ = 9·V₁</b>.',
-    tip: '💡 Quy tắc pha loãng siêu nhanh: Muốn pH acid tăng thêm n đơn vị thì thể tích nước thêm vào V₂ = (10ⁿ − 1)·V₁!'
-  },
-  {
-    id: 'b3_q3', lesson: 3, type: 'calc',
-    source: '📘 Tập 1 • Bài 3 • Ví dụ 8',
-    story: 'Giờ mình thử pha trộn 1 cốc kiềm với 1 cốc acid có cùng thể tích V mL xem ai mạnh hơn và pH sau trộn bằng mấy nhé!',
-    prompt: 'Trộn lẫn <b>V mL</b> dung dịch <b>NaOH 0,01 M</b> với <b>V mL</b> dung dịch <b>HCl 0,03 M</b> được <b>2V mL</b> dung dịch Y.<br>Tính <b>pH</b> của dung dịch Y:',
-    answer: 2, tolerance: 0.05, unit: '',
-    quickChoices: ['1', '2', '3', '4'],
-    hint: 'Cứ tự chọn V = 1 L cho dễ nhẩm! HCl dư = 0,03 − 0,01 = 0,02 mol, nhưng nhớ chia cho TỔNG thể tích sau trộn là 2 L nhé!',
-    explain: 'Chọn V = 1 L (vì thể tích rút gọn như nhau):<br>• n(OH⁻) = 0,01 mol ; n(H⁺) = 0,03 mol.<br>• Phản ứng H⁺ + OH⁻ → H₂O làm H⁺ dư = 0,03 − 0,01 = 0,02 mol.<br>• Thể tích sau trộn là <b>2 L</b> ⇒ [H⁺] dư = 0,02 / 2 = 0,01 = 10⁻² M ⇒ <b>pH = 2</b>.',
-    tip: '💡 Sai lầm phổ biến nhất: Quên chia cho TỔNG thể tích sau khi trộn (V + V = 2V)!'
-  },
-
-  // ---------- BÀI 4 ----------
-  {
-    id: 'b4_q1', lesson: 4, type: 'mcq', visual: 'n2bond',
-    source: '📘 Tập 1 • Bài 4 • NAP 13 & 14',
-    story: 'Sora chỉ lên bầu trời xanh: 78% không khí là khí N₂, nhưng chúng hiền hòa không chịu phản ứng ở nhiệt độ thường vì đang nắm chặt tay nhau bằng 3 sợi dây vô hình...',
-    prompt: 'Trong phân tử nitrogen (<b>N≡N</b>), số liên kết sigma (σ), số liên kết pi (π) và năng lượng liên kết lần lượt là:',
-    options: [
-      '1 liên kết σ, 2 liên kết π và 945 kJ/mol',
-      '2 liên kết σ, 1 liên kết π và 418 kJ/mol',
-      '3 liên kết σ, 0 liên kết π và 945 kJ/mol',
-      '1 liên kết σ, 1 liên kết π và 386 kJ/mol'
-    ],
-    correct: 0,
-    hint: 'Liên kết ba (≡) luôn gồm đúng 1 liên kết σ bền ở giữa và 2 liên kết π xung quanh — năng lượng liên kết cực lớn gần 1000 kJ/mol!',
-    explain: 'Phân tử N₂ có công thức cấu tạo <b>N≡N</b> (bậc liên kết = 3), gồm <b>1 liên kết σ</b> và <b>2 liên kết π</b>, với năng lượng liên kết rất lớn là <b>945 kJ/mol</b> ⇒ N₂ rất trơ về mặt hóa học ở nhiệt độ thường.',
-    tip: '💡 Mẹo nhớ con số 945: Gần 1000 kJ/mol → muốn bẻ gãy N≡N phải có sấm sét 3000°C hoặc xúc tác áp suất cao!'
-  },
-  {
-    id: 'b4_q2', lesson: 4, type: 'mcq',
-    source: '📘 Tập 1 • Bài 4 • NAP 8 & 10',
-    story: 'Một tia chớp xé ngang bầu trời đêm 3000°C! Ca dao Việt Nam có câu "Lúa chiêm lấp ló đầu bờ, hễ nghe tiếng sấm phất cờ mà lên" — bí mật hóa học nằm ở đây!',
-    prompt: 'Trong những cơn mưa dông kèm sấm sét, N₂ kết hợp trực tiếp với O₂ tạo ra khí nào đầu tiên, và đây là khởi đầu tạo loại phân bón tự nhiên nào cho cây?',
-    options: [
-      'Khí NO → tạo phân đạm nitrate (NO₃⁻)',
-      'Khí NH₃ → tạo phân đạm ammonium (NH₄⁺)',
-      'Khí N₂O → tạo phân lân',
-      'Khí NO₂ → tạo phân kali'
-    ],
-    correct: 0,
-    hint: 'Sấm sét nối N₂ + O₂ ⇌ 2NO (không màu), rồi NO mới gặp O₂ hóa nâu NO₂, rồi hòa vào nước mưa thành HNO₃ → ion NO₃⁻!',
-    explain: 'Chuỗi phản ứng tự nhiên khi có sấm sét:<br>1) <b>N₂ + O₂ ⇌ 2NO</b> (ở 3000°C hoặc tia lửa điện)<br>2) 2NO + O₂ → 2NO₂ (nâu đỏ)<br>3) 4NO₂ + O₂ + 2H₂O → 4HNO₃ → thấm xuống đất tạo <b>phân đạm nitrate (NO₃⁻)</b> giúp lúa tốt tươi!',
-    tip: '💡 Nhớ câu ca dao "tiếng sấm phất cờ" = N₂ → NO → NO₂ → HNO₃ → NO₃⁻ (phân đạm nitrate)!'
-  },
-  {
-    id: 'b4_q3', lesson: 4, type: 'sort',
-    source: '📘 Tập 1 • Bài 4 • NAP 7, 9 & 15',
-    story: 'Nitrogen (số oxi hóa 0) đứng đúng giữa thang số oxi hóa (−3 đến +5), nên lúc thì tăng lên thành chất khử, lúc lại hạ xuống thành chất oxi hóa!',
-    prompt: 'Áp dụng thần chú <b>"Khử TĂNG – O GIẢM"</b> để xếp vai trò của N₂ trong 4 phản ứng sau:',
-    buckets: ['N₂ là Chất Khử (tăng ↑)', 'N₂ là Chất Oxi hóa (giảm ↓)'],
-    items: [
-      { label: 'N₂ + O₂ ⇌ 2NO (3000°C)', bucket: 0, note: 'N tăng từ 0 lên +2 → chất khử!' },
-      { label: 'N₂ + 3H₂ ⇌ 2NH₃', bucket: 1, note: 'N giảm từ 0 xuống −3 → chất oxi hóa!' },
-      { label: '3Ca + N₂ → Ca₃N₂', bucket: 1, note: 'Kim loại luôn là chất khử ⇒ N₂ giảm 0 → −3 là chất oxi hóa.' },
-      { label: '3Mg + N₂ → Mg₃N₂', bucket: 1, note: 'Tương tự Ca: N giảm 0 → −3 là chất oxi hóa.' }
-    ],
-    hint: 'Tác dụng với O₂ (độ âm điện mạnh hơn N) thì N bị đẩy lên +2 (khử tăng). Tác dụng với H₂ hoặc kim loại thì N kéo về −3 (O giảm).',
-    explain: 'Trong phản ứng với O₂, số oxi hóa của N tăng <b>0 → +2</b> nên N₂ thể hiện <b>tính khử</b>. Trong phản ứng với H₂ và kim loại (Ca, Mg, Li), số oxi hóa của N giảm <b>0 → −3</b> nên N₂ thể hiện <b>tính oxi hóa</b>.',
-    tip: '💡 Thần chú bất bại: "Khử Tăng – O Giảm" dùng xuyên suốt cả Hóa 10, 11, 12!'
-  },
-
-  // ---------- BÀI 5 ----------
-  {
-    id: 'b5_q1', lesson: 5, type: 'mcq', visual: 'fountain',
-    source: '📘 Tập 1 • Bài 5 • NAP 2 & 7',
-    story: 'Sora nhỏ 1 giọt nước vào bình úp ngược đầy khí NH₃ — lập tức nước có pha phenolphthalein phun ngược lên thành đài phun nước lung linh!',
-    prompt: 'Khí NH₃ tan cực tốt trong nước tạo hiện tượng đài phun nước là do tạo được liên kết gì, và tia nước phun lên sẽ chuyển sang màu gì?',
-    options: [
-      'Liên kết hydrogen với nước • Chuyển màu HỒNG',
-      'Liên kết ion với nước • Chuyển màu XANH',
-      'Liên kết cho–nhận • Giữ nguyên KHÔNG MÀU',
-      'Liên kết cộng hóa trị không cực • Chuyển màu VÀNG'
-    ],
-    correct: 0,
-    hint: 'NH₃ tan mạnh làm áp suất trong bình giảm đột ngột hút nước lên; dung dịch NH₃ có tính base yếu làm phenolphthalein hóa màu gì nhỉ?',
-    explain: 'Phân tử NH₃ phân cực mạnh và tạo được <b>liên kết hydrogen</b> với phân tử H₂O nên tan cực nhiều (1 L nước hòa tan tới ~800 L khí NH₃!). Dung dịch NH₃ tạo ion OH⁻ (môi trường base) làm <b>phenolphthalein hóa màu hồng</b>.',
-    tip: '💡 Quỳ tím gặp NH₃ ẩm hóa XANH; Phenolphthalein gặp NH₃ hóa HỒNG!'
-  },
-  {
-    id: 'b5_q2', lesson: 5, type: 'mcq',
-    source: '📘 Tập 1 • Bài 5 • NAP 9',
-    story: 'Hai lọ dung dịch trong suốt NH₄Cl và NaCl bị rơi mất nhãn. Sora cần 1 thuốc thử duy nhất để gọi tên chính xác chúng!',
-    prompt: 'Để phân biệt dung dịch <b>NH₄Cl</b> và dung dịch <b>NaCl</b>, ta dùng thuốc thử nào sau đây (đun nhẹ)?',
-    options: [
-      'Dung dịch KCl',
-      'Dung dịch KNO₃',
-      'Dung dịch KOH',
-      'Dung dịch K₂SO₄'
-    ],
-    correct: 2,
-    hint: 'Muốn nhận biết ion NH₄⁺, hãy tìm dung dịch kiềm (chứa OH⁻) để giải phóng khí NH₃ mùi khai!',
-    explain: 'Nhỏ dung dịch kiềm <b>KOH</b> (chứa OH⁻) rồi đun nhẹ:<br>• Lọ <b>NH₄Cl</b> có khí mùi khai bay lên (làm xanh giấy quỳ tím ẩm): <b>NH₄⁺ + OH⁻ → NH₃↑ + H₂O</b>.<br>• Lọ <b>NaCl</b> không có hiện tượng.',
-    tip: '💡 Mẹo nhận biết ion NH₄⁺: Cứ thấy muối ammonium + kiềm (NaOH, KOH, Ca(OH)₂) đun nhẹ là có khí NH₃ mùi khai!'
-  },
-  {
-    id: 'b5_q3', lesson: 5, type: 'tf4',
-    source: '📘 Tập 1 • Bài 5 • NAP 3, 4, 8 & 10',
-    story: 'Cùng Sora kiểm tra lại 4 chi tiết cực dễ bị gài bẫy về Ammonia (NH₃) và Muối Ammonium (NH₄⁺):',
-    prompt: 'Chọn <b>Đúng</b> hoặc <b>Sai</b> cho 4 nhận định sau về NH₃ và muối ammonium:',
-    statements: [
-      { text: 'a. Khi tác dụng với nước và HCl, ammonia đóng vai trò là base Brønsted.', ans: true, why: 'Cặp electron tự do trên nguyên tử N của :NH₃ nhận proton H⁺ → base Brønsted.' },
-      { text: 'b. Trong nước, ion NH₄⁺ thể hiện vai trò là acid Brønsted.', ans: true, why: 'NH₄⁺ + H₂O ⇌ NH₃ + H₃O⁺ (nhường H⁺ nên làm dung dịch muối NH₄Cl có pH < 7!).' },
-      { text: 'c. Phân tử NH₃ có độ bền nhiệt rất cao, không bị phân hủy khi đun nóng.', ans: false, why: 'Sai (NAP 3)! NH₃ kém bền nhiệt, dễ bị phân hủy thuận nghịch thành N₂ và H₂ khi đun nóng.' },
-      { text: 'd. Nhiệt phân hoàn toàn muối (NH₄)₂CO₃ chỉ thu được các sản phẩm khí và hơi.', ans: true, why: '(NH₄)₂CO₃ → 2NH₃↑ + CO₂↑ + H₂O↑ (không còn chất rắn nào đọng lại!).' }
-    ],
-    hint: 'NH₃ nhận H⁺ (base), còn NH₄⁺ nhường H⁺ (acid). Muối ammonium đều kém bền nhiệt!',
-    explain: '• <b>a Đúng</b>: NH₃ có cặp e tự do để nhận H⁺.<br>• <b>b Đúng</b>: NH₄⁺ nhường H⁺ cho nước.<br>• <b>c Sai</b>: NH₃ dễ bị nhiệt phân.<br>• <b>d Đúng</b>: Nhiệt phân (NH₄)₂CO₃ hay NH₄HCO₃ đều hóa thành khí/hơi hoàn toàn.',
-    tip: '💡 Ứng dụng đời sống: NH₄HCO₃ phân hủy hết thành khí NH₃ + CO₂ + H₂O nên từng được dùng làm bột nở bánh bao!'
-  },
-
-  // ---------- BÀI 6 ----------
-  {
-    id: 'b6_q1', lesson: 6, type: 'mcq',
-    source: '📘 Tập 1 • Bài 6 • NAP 1, 2 & 11',
-    story: 'Cơn mưa chiều rơi trên bức tượng đá vôi cổ, làm bề mặt đá dần bị bào mòn. Sora hỏi: Khi nào một cơn mưa được gọi là "mưa acid"?',
-    prompt: 'Hiện tượng <b>mưa acid</b> xảy ra khi nước mưa có giá trị pH bằng bao nhiêu, và do không khí bị ô nhiễm bởi hai tác nhân khí chính nào?',
-    options: [
-      'pH < 5,6 • Tác nhân chính: SO₂ và NOₓ (NO, NO₂)',
-      'pH < 7,0 • Tác nhân chính: CO₂ và CO',
-      'pH < 5,6 • Tác nhân chính: CH₄ và NH₃',
-      'pH < 7,0 • Tác nhân chính: Cl₂ và N₂'
-    ],
-    correct: 0,
-    hint: 'Nước mưa sạch bình thường đã hòa tan CO₂ tự nhiên nên có pH ≈ 5,6 sẵn rồi! Phải thấp hơn mốc đó mới là mưa acid.',
-    explain: 'Nước mưa bình thường hòa tan CO₂ có pH ≈ 5,6. Khi không khí ô nhiễm khí <b>SO₂ và NOₓ</b>, chúng bị oxi hóa gặp nước tạo H₂SO₄ và HNO₃ kéo pH nước mưa xuống <b>dưới 5,6</b> — đó là mưa acid!',
-    tip: '💡 Bẫy cực hay ra thi: Đừng chọn pH < 7! Mốc chuẩn xác của mưa acid là <b>pH < 5,6</b>!'
-  },
-  {
-    id: 'b6_q2', lesson: 6, type: 'mcq',
-    source: '📘 Tập 1 • Bài 6 • NAP 5',
-    story: 'Mặt hồ vốn trong veo bỗng phủ kín một lớp tảo lục dày đặc ("tảo nở hoa"), ngăn ánh sáng và rút cạn oxi khiến cá dưới hồ ngộp thở...',
-    prompt: 'Hiện tượng <b>phú dưỡng</b> xảy ra do sự gia tăng dư thừa hàm lượng của hai nguyên tố dinh dưỡng nào trong nước ao hồ?',
-    options: [
-      'Fe và Mn',
-      'N và P (Nitrogen và Phosphorus)',
-      'Ca và Mg',
-      'Cl và F'
-    ],
-    correct: 1,
-    hint: 'Hai nguyên tố nằm trong phân đạm, phân lân và bột giặt chảy xuống ao hồ nuôi tảo phát triển bùng nổ!',
-    explain: '<b>Phú dưỡng</b> (eutrophication) là hiện tượng nước ao hồ dư thừa hợp chất chứa <b>Nitrogen (N)</b> và <b>Phosphorus (P)</b> (từ phân bón dư, nước thải sinh hoạt chưa xử lí) khiến tảo và vi khuẩn lam bùng phát.',
-    tip: '💡 Mẹo nhớ 1 giây: "Phú dưỡng" = thừa dinh dưỡng đạm & lân = <b>N và P</b>!'
-  },
-  {
-    id: 'b6_q3', lesson: 6, type: 'calc',
-    source: '📘 Tập 1 • Bài 6 • NAP 4',
-    story: 'Sora đưa bạn một chiếc cân electron nhỏ để cân bằng phản ứng giữa sắt (Fe) và dung dịch HNO₃ loãng:',
-    prompt: 'Cho phản ứng: <b>aFe + bHNO₃ → cFe(NO₃)₃ + dNO↑ + eH₂O</b><br>(a, b, c, d, e là các số nguyên dương có tỉ lệ tối giản). Tổng <b>(a + b)</b> bằng bao nhiêu?',
-    answer: 5, tolerance: 0.01, unit: '',
-    quickChoices: ['3', '4', '5', '6'],
-    hint: 'Fe tăng 0 → +3 (nhường 3e). N giảm +5 → +2 trong NO (nhận 3e). Tỉ lệ Fe : NO là 1 : 1! Đếm tổng nguyên tử N bên phải sẽ ra b.',
-    explain: '• Fe⁰ → Fe⁺³ + 3e ; N⁺⁵ + 3e → N⁺² (tỉ lệ 1 : 1).<br>• Đặt <b>a = 1</b> (Fe), c = 1 (Fe(NO₃)₃), d = 1 (NO).<br>• Đếm tổng N bên phải: 3 (trong muối) + 1 (trong NO) = 4 ⇒ <b>b = 4</b> (và e = 2 H₂O).<br>• Phương trình: Fe + 4HNO₃ → Fe(NO₃)₃ + NO↑ + 2H₂O.<br>• Vậy <b>a + b = 1 + 4 = 5</b>!',
-    tip: '💡 Đếm nhanh hệ số HNO₃: n(HNO₃) = số N trong muối + số N trong khí sản phẩm khử!'
-  },
-
-  // ---------- BÀI 7 ----------
-  {
-    id: 'b7_q1', lesson: 7, type: 'mcq',
-    source: '📘 Tập 1 • Bài 7 • NAP 11',
-    story: 'Ôi không, chiếc nhiệt kế thủy ngân trong phòng thí nghiệm vừa rơi vỡ, những giọt bạc lăn tròn trên sàn rất độc nếu bay hơi!',
-    prompt: 'Khi nhiệt kế thủy ngân (Hg) bị vỡ, rắc chất bột nào sau đây lên thủy ngân rơi vãi để chuyển chúng thành hợp chất rắn bền, ít độc hại ngay ở nhiệt độ thường?',
-    options: [
-      'Bột than đá (C)',
-      'Bột đá vôi (CaCO₃)',
-      'Muối ăn (NaCl)',
-      'Bột Sulfur (S)'
-    ],
-    correct: 3,
-    hint: 'Đây là phản ứng đặc biệt duy nhất của kim loại + lưu huỳnh xảy ra NGAY Ở NHIỆT ĐỘ THƯỜNG (không cần đun nóng)!',
-    explain: 'Thủy ngân phản ứng trực tiếp với <b>bột Sulfur (S)</b> ngay ở nhiệt độ thường:<br><b>Hg(l) + S(s) → HgS(s)</b> (chất rắn không bay hơi, dễ quét gom an toàn).',
-    tip: '💡 Nhớ ngay tình huống đời sống kinh điển: Vỡ nhiệt kế thủy ngân → rắc <b>bột Sulfur (diêm sinh)</b>!'
-  },
-  {
-    id: 'b7_q2', lesson: 7, type: 'mcq',
-    source: '📘 Tập 1 • Bài 7 • NAP 4 & 10',
-    story: 'Dưới kính lúp, Sora thấy tinh thể lưu huỳnh vàng óng được ghép từ những chiếc vương miện nhỏ gồm đúng 8 nguyên tử (S₈). Còn khí SO₂ mùi hắc thì sao?',
-    prompt: 'Trong các phản ứng thích hợp, khí <b>SO₂</b> đóng vai trò là <b>CHẤT OXI HÓA</b> khi tác dụng với chất nào sau đây?',
-    options: [
-      'NO₂ (tạo SO₃ + NO)',
-      'H₂S (tạo kết tủa vàng S + H₂O)',
-      'Dung dịch NaOH (tạo muối sulfite)',
-      'Nước bromine Br₂ (làm mất màu Br₂)'
-    ],
-    correct: 1,
-    hint: 'Trong SO₂, S có số oxi hóa +4. Muốn là CHẤT OXI HÓA ("O giảm"), số oxi hóa của S phải GIẢM xuống (ví dụ +4 → 0)!',
-    explain: 'Xét phản ứng: <b>SO₂ + 2H₂S → 3S↓(vàng) + 2H₂O</b>.<br>Nguyên tử S trong SO₂ giảm số oxi hóa từ <b>+4 xuống 0</b> ⇒ SO₂ là <b>chất oxi hóa</b>.<br>(Còn với NO₂ hay nước Br₂, SO₂ tăng lên +6 nên là chất khử; với NaOH là phản ứng acid–base không đổi số oxh).',
-    tip: '💡 Mẹo siêu ngắn: Hễ thấy <b>SO₂ + H₂S → S↓ vàng</b> thì nhớ ngay SO₂ là chất OXI HÓA!'
-  },
-  {
-    id: 'b7_q3', lesson: 7, type: 'sort',
-    source: '📘 Tập 1 • Bài 7 • NAP 9 & 13',
-    story: 'Giống như N₂, đơn chất Sulfur (số oxh 0) cũng đứng ở ngã ba đường: gặp phi kim mạnh thì tăng lên (+4, +6), gặp kim loại hay H₂ thì giảm xuống (−2)!',
-    prompt: 'Xếp đúng vai trò của đơn chất <b>Sulfur (S)</b> trong 4 phản ứng sau (trích NAP 13):',
-    buckets: ['S là Chất Khử (tăng ↑)', 'S là Chất Oxi hóa (giảm ↓)'],
-    items: [
-      { label: 'S + O₂ → SO₂ (t°)', bucket: 0, note: 'S tăng từ 0 lên +4 → chất khử.' },
-      { label: 'S + 3F₂ → SF₆', bucket: 0, note: 'S tăng từ 0 lên +6 → chất khử.' },
-      { label: 'Hg + S → HgS', bucket: 1, note: 'S giảm từ 0 xuống −2 → chất oxi hóa.' },
-      { label: 'Fe + S → FeS (t°)', bucket: 1, note: 'S giảm từ 0 xuống −2 → chất oxi hóa.' }
-    ],
-    hint: 'Gặp O₂ hoặc F₂ (phi kim rất mạnh) → S bị đẩy lên dương (chất khử). Gặp kim loại (Fe, Hg) hoặc H₂ → S giảm về −2 (chất oxi hóa).',
-    explain: '• S + O₂ → SO₂ (0 → +4) và S + 3F₂ → SF₆ (0 → +6): S tăng số oxi hóa ⇒ <b>chất khử</b>.<br>• Hg + S → HgS và Fe + S → FeS (0 → −2): S giảm số oxi hóa ⇒ <b>chất oxi hóa</b>.',
-    tip: '💡 Chú ý: Fe + S chỉ lên hóa trị II (FeS), KHÔNG lên Fe₂S₃ vì S có tính oxi hóa trung bình!'
-  },
-
-  // ---------- BÀI 8 ----------
-  {
-    id: 'b8_q1', lesson: 8, type: 'mcq',
-    source: '📘 Tập 1 • Bài 8 • NAP 4 & 6',
-    story: 'H₂SO₄ đặc (98%) sánh như dầu, tỏa nhiệt cực mạnh khi gặp nước. An toàn phòng thí nghiệm luôn là điều Sora đặt lên hàng đầu!',
-    prompt: 'Khi pha loãng H₂SO₄ đặc phải làm thế nào, và bước <b>sơ cứu ĐẦU TIÊN</b> cần làm ngay nếu vô tình bị bỏng sulfuric acid là gì?',
-    options: [
-      'Rót từ từ acid đặc vào nước • Sơ cứu: Rửa ngay với nước lạnh nhiều lần',
-      'Rót nước vào acid đặc • Sơ cứu: Trung hòa ngay bằng NaHCO₃ trước',
-      'Rót từ từ acid đặc vào nước • Sơ cứu: Băng bó chặt vết bỏng ngay',
-      'Đổ thật nhanh hai chất cùng lúc • Sơ cứu: Đưa đi viện mà không rửa nước'
-    ],
-    correct: 0,
-    hint: 'Tuyệt đối không đổ nước vào acid đặc (sôi bắn acid)! Và khi bỏng acid trên da, việc đầu tiên để pha loãng & hạ nhiệt tức thì là xả nước lạnh liên tục.',
-    explain: '• <b>Pha loãng:</b> Rót <b>từ từ H₂SO₄ đặc vào nước</b> dọc theo đũa thủy tinh và khuấy nhẹ (vì H₂SO₄ nặng hơn nước, chìm xuống và tỏa nhiệt đều trong khối nước).<br>• <b>Sơ cứu đầu tiên (NAP 6):</b> Lập tức <b>rửa vết bỏng dưới vòi nước lạnh nhiều lần</b> (15–20 phút) rồi mới trung hòa nhẹ bằng NaHCO₃ loãng và tới cơ sở y tế.',
-    tip: '💡 Thần chú an toàn: "Acid vào Nước — Đừng làm ngược!"'
-  },
-  {
-    id: 'b8_q2', lesson: 8, type: 'mcq',
-    source: '📘 Tập 1 • Bài 8 • NAP 9 & 10',
-    story: 'Một chiếc muối màu trắng không tan trong nước, thậm chí không tan trong acid mạnh, lại trở thành "đèn soi" an toàn giúp bác sĩ chụp X-quang dạ dày!',
-    prompt: 'Để phân biệt dung dịch <b>Na₂SO₄</b> và <b>NaCl</b> ta dùng dung dịch nào, và muối sulfate nào được dùng làm chất cản quang chụp X-quang đường tiêu hóa?',
-    options: [
-      'Dung dịch BaCl₂ • Muối cản quang: BaSO₄',
-      'Dung dịch MgCl₂ • Muối cản quang: MgSO₄',
-      'Dung dịch HCl • Muối cản quang: Na₂SO₄',
-      'Dung dịch FeCl₂ • Muối cản quang: K₂SO₄'
-    ],
-    correct: 0,
-    hint: 'Nhận biết ion SO₄²⁻ luôn đi với ion Ba²⁺ tạo kết tủa trắng siêu bền!',
-    explain: 'Phản ứng ion rút gọn nhận biết SO₄²⁻:<br><b>Ba²⁺ + SO₄²⁻ → BaSO₄↓ (kết tủa trắng)</b> không tan trong nước và acid mạnh.<br>Chính vì BaSO₄ không tan và cản tia X tốt nên được dùng làm chất cản quang chụp X-quang đường tiêu hóa (NAP 10).',
-    tip: '💡 Hễ thấy gốc SO₄²⁻ → gọi ngay anh bạn thân BaCl₂ hoặc Ba(NO₃)₂!'
-  },
-  {
-    id: 'b8_q3', lesson: 8, type: 'tf4',
-    source: '📘 Tập 1 • Bài 8 • NAP 3, 8 & 11',
-    story: 'Trước khi rời khỏi núi lửa Chương 2, hãy cùng Sora thẩm định 4 đặc tính cốt lõi của "vua hóa chất" H₂SO₄ nhé!',
-    prompt: 'Chọn <b>Đúng</b> hoặc <b>Sai</b> cho từng phát biểu về Sulfuric acid (H₂SO₄):',
-    statements: [
-      { text: 'a. H₂SO₄ đặc không bay hơi ở điều kiện thường do có nhiệt độ sôi rất cao (337°C).', ans: true, why: 'Đúng (NAP 3)! Nhờ liên kết hydrogen mạnh giữa các phân tử nên H₂SO₄ sánh như dầu và sôi tới 337°C.' },
-      { text: 'b. H₂SO₄ đặc làm đường mía (carbohydrate) hóa than đen xốp phồng lên là do tính háo nước.', ans: true, why: 'Đúng (NAP 8)! H₂SO₄ đặc rút H₂O khỏi C₁₂H₂₂O₁₁ tạo C đen, rồi một phần C bị oxi hóa tiếp sinh khí SO₂, CO₂ đẩy khối than phồng lên.' },
-      { text: 'c. Kim loại Al, Fe, Cr phản ứng mãnh liệt với H₂SO₄ đặc, nguội tạo khí H₂.', ans: false, why: 'Sai 2 lần! Al, Fe, Cr bị THỤ ĐỘNG HÓA trong H₂SO₄ đặc nguội (không phản ứng); và H₂SO₄ đặc khi phản ứng kim loại cũng KHÔNG sinh H₂!' },
-      { text: 'd. Hai nguồn nguyên liệu khai thác từ mỏ để sản xuất H₂SO₄ công nghiệp là S và quặng pyrite FeS₂.', ans: true, why: 'Đúng (NAP 11)! Đốt S hoặc FeS₂ → SO₂ → SO₃ (xt V₂O₅) → hấp thụ vào H₂SO₄ 98% tạo oleum.' }
-    ],
-    hint: 'Nhớ bộ ba thụ động trong HNO₃ đặc nguội & H₂SO₄ đặc nguội: Al, Fe, Cr!',
-    explain: '• <b>a Đúng</b>: Sôi 337°C, không bay hơi.<br>• <b>b Đúng</b>: Tính háo nước cực mạnh.<br>• <b>c Sai</b>: Al, Fe, Cr thụ động hóa trong H₂SO₄ đặc nguội.<br>• <b>d Đúng</b>: Nguyên liệu công nghiệp là S và FeS₂.',
-    tip: '💡 Bẫy sản xuất H₂SO₄: Người ta dùng H₂SO₄ đặc 98% hấp thụ SO₃ tạo oleum (H₂SO₄·nSO₃), KHÔNG dùng nước trực tiếp vì sẽ tạo sương mù acid!'
-  },
-
-  // ---------- BÀI 9 ----------
-  {
-    id: 'b9_q1', lesson: 9, type: 'sort',
-    source: '📘 Tập 1 • Bài 9 • Ví dụ 5 & NAP 9',
-    story: 'Chào mừng đến xưởng hương hoa của Mori! Không phải chất nào có chữ C (Carbon) cũng là hợp chất hữu cơ đâu — có vài "vị khách vô cơ cải trang" đấy!',
-    prompt: 'Phân loại 6 chất sau thành <b>Hợp chất Hữu cơ</b> hoặc <b>Hợp chất Vô cơ</b>:',
-    buckets: ['Hợp chất Hữu cơ 🌸', 'Hợp chất Vô cơ 🪨'],
-    items: [
-      { label: 'CH₃COONa', bucket: 0, note: 'Muối của acetic acid → hữu cơ!' },
-      { label: 'NaHCO₃', bucket: 1, note: 'Bẫy! Muối carbonate (CO₃²⁻/HCO₃⁻) là vô cơ.' },
-      { label: 'C₂H₅OH', bucket: 0, note: 'Ethanol (rượu) → hữu cơ!' },
-      { label: 'CaC₂', bucket: 1, note: 'Bẫy! Carbide kim loại (CaC₂, Al₄C₃) là vô cơ.' },
-      { label: 'C₂H₅Cl', bucket: 0, note: 'Dẫn xuất halogen của hydrocarbon → hữu cơ!' },
-      { label: 'CO₂', bucket: 1, note: 'Bẫy! Các oxide của carbon (CO, CO₂) là vô cơ.' }
-    ],
-    hint: 'Hợp chất của C là hữu cơ, TRỪ 4 nhóm vô cơ ngoại lệ: Oxide (CO, CO₂), Muối carbonate (CO₃²⁻, HCO₃⁻), Cyanide (HCN, NaCN) và Carbide (CaC₂, Al₄C₃)!',
-    explain: 'Các chất <b>hữu cơ</b> là CH₃COONa, C₂H₅OH, C₂H₅Cl. Còn NaHCO₃ (muối carbonate), CaC₂ (carbide) và CO₂ (oxide của carbon) tuy chứa C nhưng thuộc nhóm <b>hợp chất vô cơ</b>.',
-    tip: '💡 Bẫy đếm NAP 9: Chữ CH₃COONa hay HCOOH là HỮU CƠ, còn Na₂CO₃, NaHCO₃, HCN, Al₄C₃ là VÔ CƠ!'
-  },
-  {
-    id: 'b9_q2', lesson: 9, type: 'mcq', visual: 'ir_alcohol',
-    source: '📘 Tập 1 • Bài 9 • NAP 55',
-    story: 'Mori chiếu tia hồng ngoại qua một giọt chất lỏng trong suốt. Đồ thị phổ IR hiện ra một "thung lũng" tròn tù rất rộng quanh 3350 cm⁻¹...',
-    prompt: 'Quan sát phổ IR phía trên (có đỉnh tù rộng ở <b>~3350 cm⁻¹</b>, và hoàn toàn <b>KHÔNG có đỉnh nhọn quanh 1700 cm⁻¹</b>). Chất X là chất nào?',
-    options: [
-      'CH₃CH₂OH (Alcohol — chỉ có nhóm –OH)',
-      'CH₃COOH (Carboxylic acid — có cả C=O và –OH)',
-      'CH₃CHO (Aldehyde — có C=O)',
-      'CH₃COOCH₃ (Ester — có C=O)'
-    ],
-    correct: 0,
-    hint: 'Thung lũng tù rộng ở 3600–3200 cm⁻¹ là dấu vân tay của nhóm –OH! Không có đỉnh nhọn ở ~1700 cm⁻¹ nghĩa là không có C=O.',
-    explain: '• Vùng tù rộng quanh <b>3350 cm⁻¹</b> chứng tỏ phân tử có liên kết <b>O–H</b> (nhóm –OH).<br>• Quanh <b>1700 cm⁻¹</b> hoàn toàn phẳng → <b>không có nhóm C=O</b> (loại ngay acid, aldehyde, ester).<br>⇒ Chất X chắc chắn là alcohol <b>CH₃CH₂OH</b>!',
-    tip: '💡 Mẹo đọc phổ IR trong 5 giây: <b>~3300 tù rộng = –OH</b> ; <b>~1700 nhọn sâu = C=O</b>!'
-  },
-  {
-    id: 'b9_q3', lesson: 9, type: 'mcq', visual: 'ir_aldehyde',
-    source: '📘 Tập 1 • Bài 9 • NAP 53 & 56',
-    story: 'Thêm một mẫu hương liệu nữa được đưa vào máy quang phổ IR: lần này xuất hiện một mũi nhọn sắc lẹm cắm sâu ở 1731 cm⁻¹ cùng cặp "răng nanh" nhỏ ở 2825 và 2725 cm⁻¹!',
-    prompt: 'Dựa vào phổ IR phía trên (đỉnh nhọn mạnh ở <b>1731 cm⁻¹</b> của C=O + cặp đỉnh <b>2825 & 2725 cm⁻¹</b> của C–H nhóm –CHO), chất X là:',
-    options: [
-      'CH₃CH₂CH₂OH (Alcohol)',
-      'CH₃CH₂COCH₃ (Ketone)',
-      'CH₃COOCH₃ (Ester)',
-      'CH₃CH₂CH₂CHO (Aldehyde)'
-    ],
-    correct: 3,
-    hint: 'Đỉnh 1731 cm⁻¹ báo hiệu có C=O. Còn cặp mũi đôi đặc trưng vùng 2830–2695 cm⁻¹ chính là dấu hiệu nhận diện riêng của nhóm aldehyde (–CHO)!',
-    explain: '• Đỉnh nhọn mạnh ở <b>1731 cm⁻¹</b> → có nhóm carbonyl <b>C=O</b>.<br>• Cặp mũi ở <b>2825 và 2725 cm⁻¹</b> → đặc trưng riêng cho liên kết <b>C–H trong nhóm –CHO</b> (ketone và ester không có cặp mũi này).<br>⇒ Chất X là aldehyde <b>CH₃CH₂CH₂CHO</b>!',
-    tip: '💡 Phân biệt nhanh nhóm C=O: Có thêm tù rộng 3000 → <b>Acid</b>; có cặp mũi 2725–2825 → <b>Aldehyde</b>!'
-  },
-
-  // ---------- BÀI 10 ----------
-  {
-    id: 'b10_q1', lesson: 10, type: 'mcq',
-    source: '📘 Tập 1 • Bài 10 • NAP 5',
-    story: 'Trong tháp chưng cất dầu thô cao vút, mỗi phân đoạn hydrocarbon bay lên ở đúng khoảng nhiệt độ sôi riêng của mình...',
-    prompt: 'Khi chưng cất dầu thô, biết <b>xăng</b> sôi khoảng <b>40°C – 200°C</b> và <b>dầu hỏa</b> sôi khoảng <b>200°C – 250°C</b>. Sản phẩm thu được ở khoảng <b>150°C – 200°C</b> là:',
-    options: [
-      'Xăng',
-      'Dầu hỏa',
-      'Hỗn hợp dầu hỏa và khí đốt',
-      'Nhựa đường'
-    ],
-    correct: 0,
-    hint: 'Nhìn đúng khoảng nhiệt độ sôi: 150°C – 200°C nằm trọn trong vùng nào (40–200°C hay 200–250°C)?',
-    explain: 'Phương pháp <b>chưng cất</b> tách các chất lỏng dựa vào sự khác nhau về <b>nhiệt độ sôi</b>. Khoảng 150°C – 200°C nằm hoàn toàn trong khoảng sôi của <b>xăng</b> (40°C – 200°C).',
-    tip: '💡 Từ khóa ăn điểm Bài 10: Chưng cất = Nhiệt độ sôi • Chiết = Độ tan • Kết tinh = Độ tan theo nhiệt độ • Sắc kí = Khả năng hấp phụ!'
-  },
-  {
-    id: 'b10_q2', lesson: 10, type: 'mcq', visual: 'extract',
-    source: '📘 Tập 1 • Bài 10 • NAP 6',
-    story: 'Mori rót lớp benzene trong suốt vào ống nghiệm đựng nước bromine màu đỏ nâu rồi lắc nhẹ. Phép màu chiết lỏng–lỏng bắt đầu diễn ra...',
-    prompt: 'Thêm <b>benzene</b> vào ống nghiệm đựng <b>dung dịch nước bromine</b>, lắc đều rồi để yên. Sau một thời gian quan sát thấy màu đỏ nâu của bromine sẽ:',
-    options: [
-      'Tập trung chủ yếu trong lớp nước ở dưới',
-      'Tập trung chủ yếu trong lớp benzene ở trên',
-      'Phân bố đồng đều ở cả hai lớp',
-      'Bị mất màu hoàn toàn do phản ứng cộng'
-    ],
-    correct: 1,
-    hint: 'Bromine (Br₂) là phân tử không phân cực nên "hợp gu" tan rất tốt trong dung môi hữu cơ benzene (nhẹ hơn nước, nổi phía trên)!',
-    explain: 'Benzene không tan trong nước và nhẹ hơn nước nên tách thành lớp nổi phía trên. Vì Br₂ tan tốt trong benzene hơn nhiều lần so với nước (và không phản ứng với benzene ở điều kiện thường), màu đỏ nâu chuyển <b>chủ yếu lên lớp benzene</b>.',
-    tip: '💡 Nguyên tắc "giống tan trong giống": Chất hữu cơ/không phân cực thích chạy sang dung môi hữu cơ (benzene, hexane, chloroform)!'
-  },
-  {
-    id: 'b10_q3', lesson: 10, type: 'tf4',
-    source: '📘 Tập 1 • Bài 10 • NAP 1, 2, 3 & 4',
-    story: 'Trước khi cất lọ tinh dầu vào tủ gỗ, Mori muốn bạn kiểm tra nhanh 4 nguyên tắc của 4 phương pháp tách biệt & tinh chế nhé!',
-    prompt: 'Đánh giá <b>Đúng</b> hoặc <b>Sai</b> cho 4 phát biểu về các phương pháp tách chất hữu cơ:',
-    statements: [
-      { text: 'a. Chưng cất là phương pháp tách chất dựa vào sự khác nhau về nhiệt độ sôi.', ans: true, why: 'Đúng (NAP 1)! Chất có nhiệt độ sôi thấp hơn bay hơi và ngưng tụ trước.' },
-      { text: 'b. Dung môi kết tinh tốt là dung môi hòa tan KÉM chất cần tinh chế khi nóng, và tan TỐT ở nhiệt độ thường.', ans: false, why: 'Sai (NAP 3)! Ngược lại hoàn toàn: phải tan NHIỀU khi nóng và tan KÉM ở nhiệt độ thường để khi làm nguội tinh thể tách ra!' },
-      { text: 'c. Trong sắc kí cột, các chất bị pha tĩnh hấp phụ khác nhau nên di chuyển với tốc độ khác nhau và tách ra.', ans: true, why: 'Đúng (NAP 4)! Chất hấp phụ yếu hơn sẽ đi xuống và ra khỏi cột trước.' },
-      { text: 'd. Pha trà nóng, ngâm rượu thuốc hay tách tinh dầu khỏi nước bằng phễu chiết đều là phương pháp chiết.', ans: true, why: 'Đúng (NAP 2)! Pha trà là chiết lỏng–rắn; tách dầu khỏi nước là chiết lỏng–lỏng.' }
-    ],
-    hint: 'Tưởng tượng làm đường phèn (kết tinh): đun nóng nước để đường tan thật nhiều, rồi để nguội đường không tan nữa mới kết thành tinh thể!',
-    explain: '• <b>a Đúng</b>: Chưng cất ↔ nhiệt độ sôi.<br>• <b>b Sai</b>: Kết tinh cần tan mạnh lúc nóng, tan kém lúc nguội.<br>• <b>c Đúng</b>: Sắc kí ↔ khác biệt tốc độ di chuyển do hấp phụ.<br>• <b>d Đúng</b>: Chiết gồm chiết lỏng–rắn và chiết lỏng–lỏng.',
-    tip: '💡 Câu hỏi cực hay ra thi: Làm đường phèn từ nước mía là <b>Kết tinh</b>; Nấu rượu gạo là <b>Chưng cất</b>; Ngâm nghệ lấy curcumin là <b>Chiết</b>!'
-  },
-
-  // ---------- BÀI 11 ----------
-  {
-    id: 'b11_q1', lesson: 11, type: 'mcq', visual: 'ms_acetic',
-    source: '📘 Tập 1 • Bài 11 • NAP 28',
-    story: 'Mori đặt một giọt giấm ăn (acetic acid) vào chiếc cân nguyên tử mang tên Phổ khối lượng (MS). Cẩn thận đừng nhìn nhầm cột cao nhất nhé!',
-    prompt: 'Quan sát phổ khối lượng (MS) của <b>acetic acid</b> phía trên (các cột tại m/z = 15, 29, 43, 45 và 60). <b>Phân tử khối</b> của acetic acid bằng:',
-    options: [
-      '43',
-      '45',
-      '60',
-      '29'
-    ],
-    correct: 2,
-    hint: 'Đỉnh ion phân tử [M⁺] KHÔNG nhất thiết là cột cao nhất! Hãy nhìn cột có giá trị m/z LỚN NHẤT ở ngoài cùng bên phải!',
-    explain: 'Trên phổ khối lượng (MS) của hợp chất đơn giản, giá trị <b>m/z lớn nhất</b> ở ngoài cùng bên phải ứng với mảnh ion phân tử <b>[M⁺]</b>, chính bằng phân tử khối M của chất.<br>Ở đây m/z lớn nhất = <b>60</b> (khớp với CH₃COOH: 12×2 + 1×4 + 16×2 = 60!).',
-    tip: '💡 Bẫy kinh điển NAP 28: Cột cao 100% tại m/z = 43 chỉ là mảnh gãy bền nhất (base peak), còn phân tử khối luôn là cột m/z <b>LỚN NHẤT bên phải</b>!'
-  },
-  {
-    id: 'b11_q2', lesson: 11, type: 'mcq',
-    source: '📘 Tập 1 • Bài 11 • NAP 3',
-    story: 'Hai chất tưởng chừng chẳng liên quan: methyl formate thơm mùi trái cây (C₂H₄O₂) và đường glucose ngọt ngào (C₆H₁₂O₆) lại chia sẻ chung một "hạt giống tỉ lệ"!',
-    prompt: 'Công thức phân tử của methyl formate và glucose lần lượt là <b>C₂H₄O₂</b> và <b>C₆H₁₂O₆</b>. <b>Công thức đơn giản nhất (CTĐGN)</b> của hai chất này là:',
-    options: [
-      'CH₂O',
-      'C₂H₄O₂',
-      'C₄H₈O₄',
-      'C₆H₁₂O₆'
-    ],
-    correct: 0,
-    hint: 'Công thức đơn giản nhất là rút gọn các chỉ số về tỉ lệ số nguyên TỐI GIẢN nhất!',
-    explain: '• C₂H₄O₂ → rút gọn chia cho 2 được tỉ lệ <b>1 : 2 : 1</b> ⇒ <b>CH₂O</b>.<br>• C₆H₁₂O₆ → rút gọn chia cho 6 cũng được tỉ lệ <b>1 : 2 : 1</b> ⇒ <b>CH₂O</b>.',
-    tip: '💡 Mẹo phân biệt: CTĐGN chỉ cho biết TỈ LỆ tối giản (CH₂O), còn CTPT cho biết SỐ LƯỢNG nguyên tử thực tế (C₆H₁₂O₆).'
-  },
-  {
-    id: 'b11_q3', lesson: 11, type: 'mcq',
-    source: '📘 Tập 1 • Bài 11 • Ví dụ 7',
-    story: 'Bây giờ bạn hãy tự tay ghép mảnh phần trăm nguyên tố + phổ MS để tìm ra Công thức phân tử của Acetone (nước tẩy sơn móng tay)!',
-    prompt: 'Acetone chứa <b>62,07% C</b>; <b>27,59% O</b> về khối lượng, còn lại là <b>H</b>. Trên phổ MS có peak ion phân tử [M⁺] tại <b>m/z = 58</b>. Công thức phân tử của acetone là:',
-    options: [
-      'C₂H₄O₂ (M = 60)',
-      'C₃H₆O (M = 58)',
-      'C₃H₈O (M = 60)',
-      'C₂H₆O (M = 46)'
-    ],
-    correct: 1,
-    hint: 'Tính %H = 100 − 62,07 − 27,59 = 10,34%. Sau đó lấy %C/12 : %H/1 : %O/16, hoặc thử nhanh tổng M = 58 từ các đáp án!',
-    explain: '<b>Bước 1 (Tìm CTĐGN):</b><br>%H = 100 − 62,07 − 27,59 = 10,34%.<br>x : y : z = (62,07/12) : (10,34/1) : (27,59/16) = 5,17 : 10,34 : 1,72 = <b>3 : 6 : 1</b> ⇒ CTĐGN: <b>C₃H₆O</b> (M = 58).<br><b>Bước 2 (Từ phổ MS):</b> M = 58 ⇒ n = 58 / 58 = 1 ⇒ CTPT là <b>C₃H₆O</b>!',
-    tip: '💡 Mẹo trắc nghiệm 3 giây: Check ngay phân tử khối M = 58 khớp duy nhất đáp án C₃H₆O (3×12 + 6 + 16 = 58)!'
-  },
-
-  // ---------- BÀI 12 ----------
-  {
-    id: 'b12_q1', lesson: 12, type: 'mcq', visual: 'valence',
-    source: '📘 Tập 1 • Bài 12 • NAP 2',
-    story: 'Mori đang kiểm tra các bản vẽ phân tử: trong thế giới hữu cơ, mỗi nguyên tử Carbon luôn có đúng 4 cánh tay (hóa trị IV) — thừa hay thiếu 1 gạch là sai ngay!',
-    prompt: 'Theo thuyết cấu tạo hóa học, công thức cấu tạo nào dưới đây viết <b>SAI</b> về hóa trị của carbon?',
-    options: [
-      'CH₃–CH=O',
-      'CH₃–O–CH–CH₃',
-      'CH₃–CH(CH₃)–CH₃',
-      'CH₃Cl'
-    ],
-    correct: 1,
-    hint: 'Đếm tổng số gạch quanh mỗi chữ C (nhớ mỗi chữ H là 1 gạch!). Tìm xem nguyên tử C nào chỉ mới có 3 gạch thôi!',
-    explain: 'Xét đáp án <b>CH₃–O–CH–CH₃</b>:<br>Nguyên tử C ở nhóm <b>–CH–</b> chỉ mới có 1 gạch với O + 1 gạch với H + 1 gạch với CH₃ = <b>3 gạch</b> (hóa trị III → <b>SAI!</b> Đúng phải là –CH₂– mới đủ 4 gạch).',
-    tip: '💡 Thần chú điền H không bao giờ sai: Số nguyên tử H cần điền = <b>4 trừ số gạch đã nối với C</b>!'
-  },
-  {
-    id: 'b12_q2', lesson: 12, type: 'mcq', visual: 'isomer',
-    source: '📘 Tập 1 • Bài 12 • NAP 41',
-    story: 'Cũng đúng 3 nguyên tử C, 6 nguyên tử H và 2 nguyên tử O — chỉ cần đổi chỗ xếp gạch một chút là hương ester ngọt dịu biến thành vị chua của acid!',
-    prompt: 'Chất nào sau đây là <b>đồng phân</b> của ester <b>CH₃COOCH₃</b> (có CTPT là <b>C₃H₆O₂</b>)?',
-    options: [
-      'CH₃COCH₃ (C₃H₆O)',
-      'CH₃CH₂COOH (C₃H₆O₂)',
-      'CH₃OH (CH₄O)',
-      'C₂H₅OCH₃ (C₃H₈O)'
-    ],
-    correct: 1,
-    hint: 'Đồng phân = CÙNG công thức phân tử (đếm đủ đúng 3 C, 6 H, 2 O), nhưng KHÁC công thức cấu tạo!',
-    explain: 'Đếm số nguyên tử trong <b>CH₃COOCH₃</b>: có 3 C, 6 H, 2 O → CTPT là <b>C₃H₆O₂</b>.<br>Trong 4 chất, chỉ có <b>CH₃CH₂COOH</b> (propanoic acid) cũng có đúng 3 C, 6 H, 2 O (<b>C₃H₆O₂</b>) nhưng khác cấu tạo ⇒ là <b>đồng phân</b> (đồng phân nhóm chức)!',
-    tip: '💡 Đừng nhầm với NAP 54: Cùng khối lượng phân tử M chưa chắc là đồng phân (vd C₃H₈O và CH₃COOH đều có M = 60 nhưng khác CTPT!). Phải <b>CÙNG CTPT</b>!'
-  },
-  {
-    id: 'b12_q3', lesson: 12, type: 'sort',
-    source: '📘 Tập 1 • Bài 12 • NAP 38',
-    story: 'Thử thách cuối cùng của Khu Vườn Giả Kim! Hãy giúp Mori tìm đúng các "anh em đồng đẳng" chung dòng họ với Methanol (CH₃OH)!',
-    prompt: 'Chọn chất nào <b>Cùng dãy đồng đẳng với CH₃OH</b> (alcohol no, đơn chức — đúng 1 nhóm –OH, hơn kém nhau nhóm –CH₂–) và chất nào <b>Không phải</b>:',
-    buckets: ['Đồng đẳng của CH₃OH 🌸', 'Không phải 🍂'],
-    items: [
-      { label: 'CH₃CH₂OH', bucket: 0, note: 'Hơn CH₃OH đúng 1 nhóm –CH₂–, có 1 nhóm –OH no.' },
-      { label: 'CH₃CH₂CH₂OH', bucket: 0, note: 'Hơn CH₃OH đúng 2 nhóm –CH₂–, cùng 1 nhóm –OH no.' },
-      { label: '(CH₃)₂CHOH', bucket: 0, note: 'Vẫn là alcohol no 1 nhóm –OH (chỉ khác nhánh C) → ĐÚNG đồng đẳng!' },
-      { label: 'HOCH₂CH₂OH', bucket: 1, note: 'Bẫy cực đỉnh! Có tới 2 nhóm –OH (đa chức) → KHÔNG cùng đồng đẳng!' },
-      { label: '(CH₃)₃COH', bucket: 0, note: 'Vẫn hơn 3 nhóm –CH₂– và có đúng 1 nhóm –OH no → ĐÚNG đồng đẳng!' },
-      { label: 'CH₃–O–CH₃', bucket: 1, note: 'Đây là ether (nhóm –O–), khác nhóm chức –OH → KHÔNG phải!' }
-    ],
-    hint: 'Đủ 2 điều kiện đồng đẳng với CH₃OH: (1) Vẫn chỉ có ĐÚNG 1 nhóm –OH gắn mạch no; (2) Công thức hơn kém nhau một hay nhiều nhóm –CH₂– (dù mạch thẳng hay mạch nhánh!).',
-    explain: 'Các chất cùng dãy đồng đẳng của CH₃OH gồm: <b>CH₃CH₂OH, CH₃CH₂CH₂OH, (CH₃)₂CHOH, (CH₃)₃COH</b> (đều có dạng CₙH₂ₙ₊₁OH).<br>• Loại <b>HOCH₂CH₂OH</b> vì có 2 nhóm –OH.<br>• Loại <b>CH₃–O–CH₃</b> vì là ether (khác cấu tạo nhóm chức).',
-    tip: '💡 Mẹo vàng kết thúc Chương 3: <b>Đồng đẳng</b> = cùng tính chất, hơn kém –CH₂– ; <b>Đồng phân</b> = cùng CTPT, khác cấu tạo!'
-  }
-];
-
 // ==================== STATE & PERSISTENCE ====================
 function loadSave() {
   try {
-    const raw = JSON.parse(localStorage.getItem(SAVE_KEY) || '{}');
+    const raw = JSON.parse(localStorage.getItem(SAVE_KEY) || localStorage.getItem('hoa11_infp_garden_v1') || '{}');
     return {
       dew: raw.dew || 0,
-      solved: raw.solved || {},       // { questionId: true }
-      bookmarks: raw.bookmarks || [], // [questionId]
+      solved: raw.solved || {},
+      bookmarks: raw.bookmarks || [],
       realm: raw.realm || 0
     };
   } catch (e) {
@@ -964,8 +353,9 @@ let sessionQueue = [];
 let sessionIdx = 0;
 let sessionCorrectFirst = 0;
 let sessionDewEarned = 0;
-let sessionMode = 'lesson'; // 'lesson' | 'shuffle' | 'journal'
+let sessionMode = 'stage'; // 'stage' | 'shuffle' | 'journal'
 let sessionLessonId = null;
+let sessionStageId = null;
 
 // Per-question working state
 let curQ = null;
@@ -975,13 +365,18 @@ let sortIdx = 0;
 let sortErrors = 0;
 let sortLog = [];
 let tfChoices = [];
-let calcValue = '';
 
-// ==================== HOME & GARDEN RENDER ====================
+// ==================== PROGRESS HELPERS ====================
+function getStageProgress(lessonId, stageId) {
+  const qs = QUESTIONS.filter(q => q.lesson === lessonId && q.stage === stageId);
+  const done = qs.filter(q => state.solved[q.id]).length;
+  return { done, total: qs.length, complete: done === qs.length && qs.length > 0 };
+}
 function getLessonProgress(lessonId) {
   const qs = QUESTIONS.filter(q => q.lesson === lessonId);
   const done = qs.filter(q => state.solved[q.id]).length;
-  return { done, total: qs.length, complete: done === qs.length && qs.length > 0 };
+  const stagesDone = [1, 2, 3].filter(s => getStageProgress(lessonId, s).complete).length;
+  return { done, total: qs.length, stagesDone, complete: done === qs.length && qs.length > 0 };
 }
 function getRealmProgress(realmId) {
   const lessonIds = LESSONS.filter(l => l.realm === realmId).map(l => l.id);
@@ -989,24 +384,30 @@ function getRealmProgress(realmId) {
   const done = qs.filter(q => state.solved[q.id]).length;
   return { done, total: qs.length };
 }
+function getTotalSolved() {
+  return QUESTIONS.filter(q => state.solved[q.id]).length;
+}
 function getCompletedLessonCount() {
   return LESSONS.filter(l => getLessonProgress(l.id).complete).length;
 }
 
 const WHISPERS = [
-  'Mỗi bài hoàn thành sẽ gieo thêm một mầm hoa hóa học...',
-  'Không cần vội đâu, hiểu sâu một câu còn quý hơn làm lướt mười câu 🌿',
-  'Khu vườn của bạn đang lặng lẽ lớn lên từng chút một ✨',
-  'Sai một nhịp chẳng sao cả — đó chỉ là hạt sương giúp rễ bám sâu hơn 💧',
-  'Bạn đã chăm chút thật kỹ cho 3 chương đầu Hóa 11 rồi đấy! 🌸'
+  '180 bài tập Tập 1 chia nhỏ 5 câu/chặng — cứ học thong thả nhé...',
+  'Chặng 1 gieo mầm 🌱 → Chặng 2 ra nụ 🌷 → Chặng 3 nở rộ 🌸',
+  'Mỗi ngày 1–2 chặng nhỏ là cả 3 chương đầu sẽ nằm gọn trong tay bạn ✨',
+  'Sai một nhịp chẳng sao cả — đó là giọt sương giúp rễ bám sâu hơn 💧',
+  'Khu Vườn Giả Kim của bạn đang rực rỡ lắm rồi đấy! 🌸'
 ];
 
+// ==================== HOME RENDER ====================
 function renderHome() {
+  const totalSolved = getTotalSolved();
   const blooms = getCompletedLessonCount();
+  document.getElementById('stat-solved').textContent = `📖 ${totalSolved}/${QUESTIONS.length}`;
   document.getElementById('stat-dew').textContent = `💧 ${state.dew}`;
-  document.getElementById('stat-bloom').textContent = `🌸 ${blooms}/12`;
   document.getElementById('journal-count').textContent = state.bookmarks.length;
-  const wIdx = Math.min(WHISPERS.length - 1, Math.floor(blooms / 3));
+  document.getElementById('shuffle-ch-num').textContent = String(currentRealm + 1);
+  const wIdx = Math.min(WHISPERS.length - 1, Math.floor((totalSolved / QUESTIONS.length) * WHISPERS.length));
   document.getElementById('garden-whisper').textContent = WHISPERS[wIdx];
 
   // Realm tabs
@@ -1033,32 +434,57 @@ function renderHome() {
   document.getElementById('realm-title').textContent = `${r.name} • ${r.chapter}`;
   document.getElementById('realm-desc').textContent = r.desc;
 
-  // Lessons list
+  // Lessons list with 3 cozy Stage buttons inside each card
   const list = document.getElementById('lesson-list');
   const realmLessons = LESSONS.filter(l => l.realm === currentRealm);
   list.innerHTML = realmLessons.map(l => {
     const p = getLessonProgress(l.id);
     const pct = Math.round((p.done / p.total) * 100);
+    const nextStage = [1, 2, 3].find(s => !getStageProgress(l.id, s).complete) || 1;
     const badge = p.complete
-      ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full" style="background:var(--good-bg);color:var(--good)">✓ Đã nở hoa</span>`
-      : `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[var(--soft)] text-[var(--muted)]">${p.done}/${p.total} thử thách</span>`;
+      ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full" style="background:var(--good-bg);color:var(--good)">🌸 Nở rộ (${p.done}/${p.total})</span>`
+      : `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[var(--soft)] text-[var(--muted)]">${p.done}/${p.total} câu</span>`;
+
+    const stageBtns = STAGE_META.map(sm => {
+      const sp = getStageProgress(l.id, sm.id);
+      const isDone = sp.complete;
+      const isNext = !p.complete && sm.id === nextStage;
+      const style = isDone
+        ? 'background:var(--good-bg);border-color:var(--good);color:var(--good);'
+        : isNext
+        ? `background:var(${r.softVar});border-color:var(${r.colorVar});color:var(${r.colorVar});`
+        : 'background:var(--soft);border-color:var(--border);color:var(--muted);';
+      return `
+        <button onclick="startStage(${l.id}, ${sm.id})" style="${style}" class="btn-tap min-h-[46px] px-1.5 py-1.5 rounded-xl border text-center leading-tight">
+          <div class="text-[11px] font-extrabold truncate">${isDone ? '✓' : sm.icon} Chặng ${sm.id}</div>
+          <div class="text-[10px] font-semibold opacity-90 mt-0.5">${sp.done}/${sp.total} câu</div>
+        </button>
+      `;
+    }).join('');
+
     return `
-      <button onclick="startLesson(${l.id})" class="btn-tap w-full text-left bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 space-y-2 shadow-sm hover:border-[var(--accent)]">
-        <div class="flex items-start justify-between gap-2">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 space-y-2.5 shadow-sm">
+        <button onclick="startStage(${l.id}, ${nextStage})" class="btn-tap w-full text-left flex items-start justify-between gap-2">
           <div class="min-w-0">
             <div class="text-sm font-extrabold leading-snug">${l.title}</div>
             <div class="text-xs text-[var(--muted)] mt-0.5">${l.sub}</div>
           </div>
           <div class="shrink-0">${badge}</div>
+        </button>
+
+        <!-- 3 Stage Pills (5 câu mỗi chặng) -->
+        <div class="grid grid-cols-3 gap-1.5">
+          ${stageBtns}
         </div>
-        <div class="flex items-center justify-between gap-2 pt-0.5">
-          <div class="text-[11px] font-semibold text-[var(--muted)] truncate">🎁 Quà gieo hạt: <span style="color:var(--fg)">${l.plant}</span></div>
-          <span class="text-xs font-extrabold shrink-0" style="color:var(${r.colorVar})">${p.complete ? 'Ôn lại ▶' : 'Vào chơi ▶'}</span>
+
+        <div class="flex items-center justify-between gap-2 text-[11px] text-[var(--muted)]">
+          <span class="truncate">🪴 ${l.plant}</span>
+          <span class="font-bold shrink-0">${pct}%</span>
         </div>
         <div class="w-full h-1.5 rounded-full bg-[var(--soft)] overflow-hidden">
           <div class="h-full rounded-full transition-all duration-300" style="width:${pct}%;background:${l.plantColor}"></div>
         </div>
-      </button>
+      </div>
     `;
   }).join('');
 }
@@ -1082,7 +508,7 @@ function goHome() {
   renderHome();
 }
 function confirmReset() {
-  if (confirm('Bạn muốn trồng lại Khu Vườn Giả Kim từ đầu (giữ nguyên giao diện)?')) {
+  if (confirm('Bạn muốn trồng lại Khu Vườn Giả Kim (xóa tiến độ 180 câu)?')) {
     state = { dew: 0, solved: {}, bookmarks: [], realm: 0 };
     saveState();
     renderHome();
@@ -1092,7 +518,7 @@ function confirmReset() {
 // ==================== ANIMATED LIVING GARDEN CANVAS ====================
 const gCanvas = document.getElementById('garden-canvas');
 const gCtx = gCanvas.getContext('2d');
-let gW = 360, gH = 180;
+let gW = 360, gH = 175;
 const fireflies = Array.from({ length: 14 }, (_, i) => ({
   x: Math.random(), y: 0.12 + Math.random() * 0.58,
   r: 1.5 + Math.random() * 1.8, ph: i * 0.9, sp: 0.4 + Math.random() * 0.5
@@ -1115,7 +541,6 @@ function drawGarden(now) {
   const isDark = document.documentElement.classList.contains('dark');
   const ctx = gCtx;
 
-  // Soft Sky Gradient
   const sky = ctx.createLinearGradient(0, 0, 0, gH);
   if (isDark) {
     sky.addColorStop(0, '#141830'); sky.addColorStop(0.7, '#1d2442'); sky.addColorStop(1, '#222b38');
@@ -1125,93 +550,83 @@ function drawGarden(now) {
   ctx.fillStyle = sky;
   ctx.fillRect(0, 0, gW, gH);
 
-  // Moon or Warm Sun
   ctx.save();
   if (isDark) {
     ctx.fillStyle = '#f6e7b8';
-    ctx.beginPath(); ctx.arc(gW - 44, 34, 15, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(gW - 42, 32, 14, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#141830';
-    ctx.beginPath(); ctx.arc(gW - 38, 30, 13, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(gW - 36, 28, 12, 0, Math.PI * 2); ctx.fill();
   } else {
-    const sunG = ctx.createRadialGradient(gW - 44, 34, 4, gW - 44, 34, 32);
+    const sunG = ctx.createRadialGradient(gW - 42, 32, 4, gW - 42, 32, 30);
     sunG.addColorStop(0, 'rgba(246,196,120,0.85)');
     sunG.addColorStop(1, 'rgba(246,196,120,0)');
     ctx.fillStyle = sunG;
-    ctx.beginPath(); ctx.arc(gW - 44, 34, 32, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(gW - 42, 32, 30, 0, Math.PI * 2); ctx.fill();
   }
   ctx.restore();
 
-  // Gentle Greenhouse Arch Frame in background
   ctx.strokeStyle = isDark ? 'rgba(130,179,156,0.16)' : 'rgba(91,124,107,0.18)';
   ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.arc(gW / 2, gH * 0.85, gW * 0.44, Math.PI, 0);
-  ctx.stroke();
+  ctx.beginPath(); ctx.arc(gW / 2, gH * 0.85, gW * 0.44, Math.PI, 0); ctx.stroke();
 
-  // Soft Hill / Soil Bed
   ctx.fillStyle = isDark ? '#1e2c2a' : '#c8d9c4';
   ctx.beginPath();
-  ctx.moveTo(0, gH * 0.74);
-  ctx.quadraticCurveTo(gW * 0.5, gH * 0.64, gW, gH * 0.74);
-  ctx.lineTo(gW, gH); ctx.lineTo(0, gH); ctx.closePath();
-  ctx.fill();
+  ctx.moveTo(0, gH * 0.74); ctx.quadraticCurveTo(gW * 0.5, gH * 0.64, gW, gH * 0.74);
+  ctx.lineTo(gW, gH); ctx.lineTo(0, gH); ctx.closePath(); ctx.fill();
 
   ctx.fillStyle = isDark ? '#2a2425' : '#a88c72';
   ctx.beginPath();
-  ctx.moveTo(0, gH * 0.83);
-  ctx.quadraticCurveTo(gW * 0.5, gH * 0.76, gW, gH * 0.83);
-  ctx.lineTo(gW, gH); ctx.lineTo(0, gH); ctx.closePath();
-  ctx.fill();
+  ctx.moveTo(0, gH * 0.83); ctx.quadraticCurveTo(gW * 0.5, gH * 0.76, gW, gH * 0.83);
+  ctx.lineTo(gW, gH); ctx.lineTo(0, gH); ctx.closePath(); ctx.fill();
 
-  // Draw 12 Plant Slots across the Sanctuary
-  const pad = 22;
-  const span = gW - pad * 2;
+  const pad = 20, span = gW - pad * 2;
   LESSONS.forEach((l, i) => {
     const px = pad + (span * i) / 11;
     const py = gH * 0.83 - Math.sin((i / 11) * Math.PI) * 7;
     const prog = getLessonProgress(l.id);
-    const sway = Math.sin(t * 1.6 + i * 0.7) * 2.5;
+    const sway = Math.sin(t * 1.6 + i * 0.7) * 2.4;
 
     if (prog.done === 0) {
-      // Dormant glowing seed
+      // Seed
       ctx.fillStyle = isDark ? 'rgba(243,239,232,0.22)' : 'rgba(90,70,55,0.28)';
       ctx.beginPath(); ctx.ellipse(px, py + 2, 4, 2.3, 0, 0, Math.PI * 2); ctx.fill();
-    } else if (!prog.complete) {
-      // Growing Sprout
-      const h = 14 + prog.done * 6;
-      ctx.strokeStyle = isDark ? '#82b39c' : '#4e8363';
-      ctx.lineWidth = 2.2;
-      ctx.beginPath(); ctx.moveTo(px, py); ctx.quadraticCurveTo(px + sway * 0.6, py - h * 0.5, px + sway, py - h); ctx.stroke();
+    } else if (prog.stagesDone < 2 && !prog.complete) {
+      // Stage 1 Sprout
+      const h = 14 + prog.done * 1.5;
+      ctx.strokeStyle = isDark ? '#82b39c' : '#4e8363'; ctx.lineWidth = 2.1;
+      ctx.beginPath(); ctx.moveTo(px, py); ctx.quadraticCurveTo(px + sway * 0.5, py - h * 0.5, px + sway, py - h); ctx.stroke();
       ctx.fillStyle = isDark ? '#82b39c' : '#5b9e78';
-      ctx.beginPath(); ctx.ellipse(px + sway - 4, py - h + 2, 4.5, 2.5, -0.5, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.ellipse(px + sway + 4, py - h + 2, 4.5, 2.5, 0.5, 0, Math.PI * 2); ctx.fill();
-    } else {
-      // Full Bloom!
-      const h = 34 + (i % 3) * 8;
-      ctx.strokeStyle = isDark ? '#7ec4a2' : '#457b5b';
-      ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.ellipse(px + sway - 4, py - h + 2, 4.2, 2.3, -0.5, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(px + sway + 4, py - h + 2, 4.2, 2.3, 0.5, 0, Math.PI * 2); ctx.fill();
+    } else if (!prog.complete) {
+      // Stage 2 Budding!
+      const h = 28 + (i % 3) * 5;
+      ctx.strokeStyle = isDark ? '#7ec4a2' : '#457b5b'; ctx.lineWidth = 2.3;
       ctx.beginPath(); ctx.moveTo(px, py); ctx.quadraticCurveTo(px + sway * 0.5, py - h * 0.55, px + sway, py - h); ctx.stroke();
-      // Leaves
+      ctx.fillStyle = isDark ? '#6eb896' : '#56946e';
+      ctx.beginPath(); ctx.ellipse(px + sway * 0.4 - 5, py - h * 0.45, 5, 2.5, -0.5, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(px + sway * 0.4 + 5, py - h * 0.45, 5, 2.5, 0.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = l.plantColor;
+      ctx.beginPath(); ctx.ellipse(px + sway, py - h - 2, 4.2, 6, 0, 0, Math.PI * 2); ctx.fill();
+    } else {
+      // Stage 3 Full Bloom!
+      const h = 36 + (i % 3) * 7;
+      ctx.strokeStyle = isDark ? '#7ec4a2' : '#457b5b'; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.moveTo(px, py); ctx.quadraticCurveTo(px + sway * 0.5, py - h * 0.55, px + sway, py - h); ctx.stroke();
       ctx.fillStyle = isDark ? '#6eb896' : '#56946e';
       ctx.beginPath(); ctx.ellipse(px + sway * 0.4 - 5, py - h * 0.45, 5.5, 2.7, -0.5, 0, Math.PI * 2); ctx.fill();
       ctx.beginPath(); ctx.ellipse(px + sway * 0.4 + 5, py - h * 0.45, 5.5, 2.7, 0.5, 0, Math.PI * 2); ctx.fill();
-      // Flower / Crystal Head
       const fx = px + sway, fy = py - h;
-      ctx.save();
       ctx.fillStyle = l.plantColor;
       for (let k = 0; k < 5; k++) {
         const a = (k * Math.PI * 2) / 5 + Math.sin(t + i) * 0.08;
-        ctx.beginPath();
-        ctx.arc(fx + Math.cos(a) * 5.2, fy + Math.sin(a) * 5.2, 4.2, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(fx + Math.cos(a) * 5.2, fy + Math.sin(a) * 5.2, 4.2, 0, Math.PI * 2); ctx.fill();
       }
       ctx.fillStyle = '#fff5cf';
       ctx.beginPath(); ctx.arc(fx, fy, 3.2, 0, Math.PI * 2); ctx.fill();
-      ctx.restore();
     }
   });
 
-  // Floating Fireflies / Pollen Motes
   fireflies.forEach(f => {
     const fx = ((f.x + Math.sin(t * f.sp * 0.4 + f.ph) * 0.04 + 1) % 1) * gW;
     const fy = (f.y + Math.cos(t * f.sp * 0.6 + f.ph) * 0.05) * gH;
@@ -1220,26 +635,24 @@ function drawGarden(now) {
     ctx.beginPath(); ctx.arc(fx, fy, f.r, 0, Math.PI * 2); ctx.fill();
   });
 
-  // Ground label
-  ctx.font = '600 11px "Segoe UI", sans-serif';
-  ctx.fillStyle = isDark ? 'rgba(243,239,232,0.72)' : 'rgba(255,253,249,0.92)';
-  ctx.textAlign = 'center';
   const blooms = getCompletedLessonCount();
-  const label = blooms === 0
-    ? '12 hạt giống Hóa 11 (Bài 1 → Bài 12) đang chờ bạn đánh thức'
+  const totalSolved = getTotalSolved();
+  const label = totalSolved === 0
+    ? '12 loài hoa (36 chặng • 180 câu Tập 1) đang chờ nảy mầm'
     : blooms === 12
-    ? '✨ Khu Vườn Giả Kim đã nở rộ trọn vẹn 12 loài hoa! ✨'
-    : `Đã nở ${blooms}/12 loài hoa • Chạm một bài học bên dưới để tiếp tục`;
-  ctx.fillText(label, gW / 2, gH - 8);
+    ? '✨ Khu Vườn Giả Kim đã nở rộ trọn vẹn 12 loài hoa (180/180)! ✨'
+    : `Đã mở ${totalSolved}/180 câu • ${blooms}/12 loài hoa nở rộ`;
+  fitText(ctx, label, gW / 2, gH - 7, gW - 18, 11, 'center', isDark ? 'rgba(243,239,232,0.78)' : 'rgba(255,253,249,0.95)', '600');
 
   requestAnimationFrame(drawGarden);
 }
 
 // ==================== GAMEPLAY SESSION CONTROLLER ====================
-function startLesson(lessonId) {
-  sessionMode = 'lesson';
+function startStage(lessonId, stageId) {
+  sessionMode = 'stage';
   sessionLessonId = lessonId;
-  sessionQueue = QUESTIONS.filter(q => q.lesson === lessonId);
+  sessionStageId = stageId;
+  sessionQueue = QUESTIONS.filter(q => q.lesson === lessonId && q.stage === stageId);
   sessionIdx = 0;
   sessionCorrectFirst = 0;
   sessionDewEarned = 0;
@@ -1248,16 +661,22 @@ function startLesson(lessonId) {
   renderQuestion();
 }
 
-function startChillShuffle() {
+function startChillShuffle(count, realmFilter) {
   sessionMode = 'shuffle';
   sessionLessonId = null;
-  const unsolved = QUESTIONS.filter(q => !state.solved[q.id]);
-  const pool = unsolved.length >= 5 ? unsolved : [...QUESTIONS];
+  sessionStageId = null;
+  let base = QUESTIONS;
+  if (realmFilter !== null && realmFilter !== undefined) {
+    const lids = LESSONS.filter(l => l.realm === realmFilter).map(l => l.id);
+    base = QUESTIONS.filter(q => lids.includes(q.lesson));
+  }
+  const unsolved = base.filter(q => !state.solved[q.id]);
+  const pool = unsolved.length >= count ? [...unsolved] : [...base];
   for (let i = pool.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [pool[i], pool[j]] = [pool[j], pool[i]];
   }
-  sessionQueue = pool.slice(0, 5);
+  sessionQueue = pool.slice(0, count);
   sessionIdx = 0;
   sessionCorrectFirst = 0;
   sessionDewEarned = 0;
@@ -1269,6 +688,7 @@ function startChillShuffle() {
 function startJournalSession(singleId) {
   sessionMode = 'journal';
   sessionLessonId = null;
+  sessionStageId = null;
   sessionQueue = singleId
     ? QUESTIONS.filter(q => q.id === singleId)
     : QUESTIONS.filter(q => state.bookmarks.includes(q.id));
@@ -1281,14 +701,18 @@ function startJournalSession(singleId) {
   renderQuestion();
 }
 
-function playNextLesson() {
-  if (sessionMode === 'lesson' && sessionLessonId && sessionLessonId < 12) {
-    const nextL = LESSONS.find(l => l.id === sessionLessonId + 1);
-    if (nextL) { currentRealm = nextL.realm; state.realm = nextL.realm; saveState(); }
-    startLesson(sessionLessonId + 1);
-  } else {
-    startChillShuffle();
+function playNextStage() {
+  if (sessionMode === 'stage' && sessionLessonId) {
+    if (sessionStageId < 3) {
+      return startStage(sessionLessonId, sessionStageId + 1);
+    }
+    if (sessionLessonId < 12) {
+      const nextL = LESSONS.find(l => l.id === sessionLessonId + 1);
+      if (nextL) { currentRealm = nextL.realm; state.realm = nextL.realm; saveState(); }
+      return startStage(sessionLessonId + 1, 1);
+    }
   }
+  startChillShuffle(5, null);
 }
 
 // ==================== RENDER QUESTION ====================
@@ -1305,16 +729,15 @@ function renderQuestion() {
   qLocked = false;
   const lesson = LESSONS.find(l => l.id === curQ.lesson);
   const realm = REALMS[lesson.realm];
+  const sm = STAGE_META[curQ.stage - 1];
 
-  // Header & Progress
   document.getElementById('play-header-title').textContent =
-    sessionMode === 'lesson' ? lesson.title
-    : sessionMode === 'shuffle' ? '🍃 Chơi Thong Thả (Ngẫu nhiên)'
-    : '🔖 Ôn Lại Từ Sổ Tay';
+    sessionMode === 'stage' ? `Bài ${lesson.id} • ${sm.icon} Chặng ${curQ.stage}`
+    : sessionMode === 'shuffle' ? `🍃 Ôn Ngẫu Nhiên (Bài ${lesson.id})`
+    : `🔖 Sổ Ôn Lại (Bài ${lesson.id})`;
   document.getElementById('play-counter').textContent = `${sessionIdx + 1} / ${sessionQueue.length}`;
   document.getElementById('play-progress-fill').style.width = `${((sessionIdx + 1) / sessionQueue.length) * 100}%`;
 
-  // Source + Mode badge
   document.getElementById('q-source').textContent = curQ.source;
   const mb = document.getElementById('q-mode-badge');
   const mm = MODE_META[curQ.type];
@@ -1322,14 +745,11 @@ function renderQuestion() {
   mb.style.background = mm.bg;
   mb.style.color = mm.fg;
 
-  // Bookmark button
   updateBookmarkBtn();
 
-  // Companion story
   document.getElementById('q-spirit-icon').textContent = realm.icon;
   document.getElementById('q-story').textContent = curQ.story;
 
-  // Optional Visual Canvas
   const vWrap = document.getElementById('q-visual-wrap');
   if (curQ.visual) {
     vWrap.classList.remove('hidden');
@@ -1338,16 +758,13 @@ function renderQuestion() {
     vWrap.classList.add('hidden');
   }
 
-  // Prompt
   document.getElementById('q-prompt').innerHTML = curQ.prompt;
 
-  // Reset Hint & Feedback
   document.getElementById('hint-box').classList.add('hidden');
   document.getElementById('hint-box').innerHTML = curQ.hint;
   document.getElementById('hint-arrow').textContent = '▾';
   document.getElementById('feedback-box').classList.add('hidden');
 
-  // Render mode UI
   const body = document.getElementById('q-body');
   if (curQ.type === 'mcq') renderMCQ(body);
   else if (curQ.type === 'tf4') renderTF4(body);
@@ -1519,7 +936,6 @@ function pickSort(bIdx) {
 
 // ---------- MODE 4: CALCULATION LAB ----------
 function renderCalc(body) {
-  calcValue = '';
   body.innerHTML = `
     <div class="space-y-2.5">
       <div class="flex items-center gap-2">
@@ -1562,7 +978,7 @@ function checkCalc() {
   } else {
     qAttempted = true;
     playChime('gentle');
-    showGentleNudge(`Chưa ra ${num} rồi — thử mở "Gợi ý nhỏ" bên dưới để xem công thức bước 1, hoặc bấm "Xem lời giải" nếu muốn học cách làm ngay nhé! 🌿`, true);
+    showGentleNudge(`Chưa ra ${num} rồi — thử mở "Gợi ý nhỏ" bên dưới để xem bước 1, hoặc bấm "Xem lời giải" nếu muốn học cách làm ngay nhé! 🌿`, true);
   }
 }
 
@@ -1584,7 +1000,7 @@ function revealSolution() {
   qLocked = true;
   qAttempted = true;
   if (document.getElementById('calc-submit')) document.getElementById('calc-submit').classList.add('hidden');
-  finishQuestion(false, `Đáp án chuẩn là ${curQ.answer}${curQ.unit ? ' ' + curQ.unit : ''} — cùng đọc cách giải cực dễ hiểu bên dưới nhé!`);
+  finishQuestion(false, `Đáp án chuẩn là ${curQ.answer}${curQ.unit ? ' ' + curQ.unit : ''} — cùng đọc cách giải từng bước nhé!`);
 }
 
 function finishQuestion(perfect, customMsg) {
@@ -1595,7 +1011,6 @@ function finishQuestion(perfect, customMsg) {
   state.dew += dewGain;
   state.solved[curQ.id] = true;
 
-  // Auto-save tricky questions to journal (user can unbookmark anytime)
   if (!firstTryPerfect && !state.bookmarks.includes(curQ.id)) {
     state.bookmarks.push(curQ.id);
     updateBookmarkBtn();
@@ -1621,14 +1036,10 @@ function finishQuestion(perfect, customMsg) {
 
   const isLast = sessionIdx === sessionQueue.length - 1;
   document.getElementById('fb-actions').innerHTML = `
-    <button onclick="replayCurrentQuestion()" class="btn-tap min-h-[44px] py-2.5 rounded-xl text-xs font-bold bg-[var(--card)] border border-[var(--border)]">↻ Làm lại câu này</button>
-    <button onclick="nextQuestion()" class="btn-tap min-h-[44px] py-2.5 rounded-xl text-xs font-extrabold bg-[var(--accent)] text-[var(--accent-fg)]">${isLast ? 'Hoàn thành bài 🌸' : 'Câu tiếp theo ▶'}</button>
+    <button onclick="renderQuestion()" class="btn-tap min-h-[44px] py-2.5 rounded-xl text-xs font-bold bg-[var(--card)] border border-[var(--border)]">↻ Làm lại câu này</button>
+    <button onclick="nextQuestion()" class="btn-tap min-h-[44px] py-2.5 rounded-xl text-xs font-extrabold bg-[var(--accent)] text-[var(--accent-fg)]">${isLast ? 'Hoàn thành chặng 🌸' : 'Câu tiếp theo ▶'}</button>
   `;
   setTimeout(() => fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
-}
-
-function replayCurrentQuestion() {
-  renderQuestion();
 }
 
 function nextQuestion() {
@@ -1646,22 +1057,40 @@ function showComplete() {
   playChime('bloom');
   showView('complete');
   const lesson = sessionLessonId ? LESSONS.find(l => l.id === sessionLessonId) : null;
-  document.getElementById('comp-emoji').textContent = lesson ? lesson.plant.split(' ')[0] : '🌸';
-  document.getElementById('comp-title').textContent = lesson ? `${lesson.title} — Hoàn thành!` : 'Phiên ôn tập thật êm ái!';
+  const lp = lesson ? getLessonProgress(lesson.id) : null;
+  const sm = sessionStageId ? STAGE_META[sessionStageId - 1] : null;
+
+  document.getElementById('comp-emoji').textContent = lp && lp.complete ? lesson.plant.split(' ')[0] : (sm ? sm.icon : '🌸');
+  document.getElementById('comp-title').textContent = lesson
+    ? `Bài ${lesson.id} • ${sm.name} — Hoàn thành!`
+    : 'Phiên ôn tập thật êm ái!';
   document.getElementById('comp-msg').textContent = lesson
-    ? `Bạn đã tưới đủ sương cho bài này. Loài cây "${lesson.plant}" vừa bung nở rực rỡ trong Nhà Kính của bạn rồi!`
+    ? (lp.complete
+      ? `Chúc mừng bạn đã chinh phục trọn vẹn 15/15 câu của ${lesson.title}! Loài cây "${lesson.plant}" vừa bung nở rực rỡ trong Nhà Kính rồi!`
+      : `Mầm cây "${lesson.plant}" của bạn đã lớn thêm một bậc (${lp.done}/15 câu). Sẵn sàng mở tiếp Chặng ${sessionStageId + 1} khi nào bạn thích nhé!`)
     : 'Mỗi lần ghé khu vườn là thêm một lớp ký ức bền vững — không áp lực, chỉ có sự tiến bộ dịu dàng.';
+
   document.getElementById('comp-score').textContent = `${sessionQueue.length}/${sessionQueue.length}`;
   document.getElementById('comp-dew').textContent = `+${sessionDewEarned} 💧`;
+
   const badge = document.getElementById('comp-plant-badge');
   if (lesson) {
     badge.classList.remove('hidden');
-    badge.textContent = `🪴 Đã trồng trong Nhà Kính: ${lesson.plant}`;
+    badge.textContent = lp.complete
+      ? `🌸 Đã nở rộ trong Nhà Kính: ${lesson.plant}`
+      : `🌱 Đang lớn lên (${lp.stagesDone}/3 chặng): ${lesson.plant}`;
   } else {
     badge.classList.add('hidden');
   }
+
   const nb = document.getElementById('comp-next-btn');
-  nb.textContent = (lesson && lesson.id < 12) ? `Mở Bài ${lesson.id + 1} ▶` : 'Chơi Thong Thả ▶';
+  if (sessionMode === 'stage' && lesson) {
+    nb.textContent = sessionStageId < 3
+      ? `Mở Chặng ${sessionStageId + 1} ▶`
+      : (lesson.id < 12 ? `Sang Bài ${lesson.id + 1} ▶` : 'Chơi Thong Thả ▶');
+  } else {
+    nb.textContent = 'Thêm 5 câu nữa ▶';
+  }
 }
 
 // ==================== JOURNAL VIEW ====================
@@ -1691,7 +1120,7 @@ function openJournal() {
           </div>
           <div class="text-xs font-bold leading-relaxed">${q.prompt}</div>
           <div class="flex items-center justify-between pt-1">
-            <span class="text-[11px] text-[var(--muted)]">${l.title}</span>
+            <span class="text-[11px] text-[var(--muted)]">${l.title} • Chặng ${q.stage}</span>
             <button onclick="startJournalSession('${q.id}')" class="btn-tap px-3 py-1.5 rounded-lg text-xs font-bold bg-[var(--accent-soft)] text-[var(--accent)]">Làm lại ▶</button>
           </div>
         </div>
@@ -1705,7 +1134,7 @@ function removeBookmark(id) {
   openJournal();
 }
 
-// ==================== LIVE QUESTION VISUALIZER (IR / MS / BULBS / TITRATION / BONDS / EXTRACTION) ====================
+// ==================== LIVE QUESTION VISUALIZER ====================
 function drawQuestionVisual() {
   if (!curQ || !curQ.visual) return;
   const c = document.getElementById('q-canvas');
@@ -1727,7 +1156,6 @@ function drawQuestionVisual() {
   const border = isDark ? '#2e3352' : '#ded2c0';
 
   ctx.clearRect(0, 0, W, H);
-
   const v = curQ.visual;
 
   if (v === 'haber') {
@@ -1768,8 +1196,7 @@ function drawQuestionVisual() {
         const g = ctx.createRadialGradient(it.x, 44, 4, it.x, 44, 34 * it.glow + 10);
         g.addColorStop(0, `rgba(250,204,72,${0.75 * it.glow})`);
         g.addColorStop(1, 'rgba(250,204,72,0)');
-        ctx.fillStyle = g;
-        ctx.beginPath(); ctx.arc(it.x, 44, 40, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(it.x, 44, 40, 0, Math.PI * 2); ctx.fill();
       }
       ctx.fillStyle = it.glow > 0.7 ? '#fde047' : it.glow > 0 ? '#f6d57a' : (isDark ? '#3a3f5c' : '#d8d2c7');
       ctx.strokeStyle = fg; ctx.lineWidth = 1.5;
@@ -1982,7 +1409,6 @@ function fitText(ctx, text, x, y, maxW, baseSize, align, color, weight) {
   }
   ctx.fillText(text, x, y);
 }
-
 function roundRect(ctx, x, y, w, h, r, fill, stroke) {
   ctx.beginPath();
   ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y);
