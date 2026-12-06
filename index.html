@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="vi" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Animation Hóa Học 11 — Xem 6 Cảnh Là Hiểu Gốc</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧪</text></svg>" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --secondary: #f1f5f9;
+      --secondary-foreground: #0f172a;
+      --border: #cbd5e1;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+    }
+    html.dark {
+      --background: #0f172a;
+      --card: #1e293b;
+      --secondary: #0f172a;
+      --secondary-foreground: #f8fafc;
+      --border: #334155;
+      --foreground: #f8fafc;
+      --muted-foreground: #94a3b8;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+    }
+    body {
+      background-color: var(--background);
+      color: var(--foreground);
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+    }
+    canvas { display: block; width: 100%; height: 100%; }
+    .scene-btn { transition: all 0.18s ease; }
+    .act-btn { transition: transform 0.12s ease, all 0.16s ease; }
+    .act-btn:active { transform: scale(0.96); }
+    .scrollbar-thin::-webkit-scrollbar { height: 5px; }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+  </style>
+</head>
+<body class="antialiased p-3 sm:p-6 m-0 min-h-screen">
+
+<div class="max-w-4xl mx-auto space-y-3.5 min-w-0">
+
+  <!-- Top Header -->
+  <div class="flex flex-wrap items-center justify-between gap-2.5 pb-3 border-b border-[var(--border)]">
+    <div class="min-w-0">
+      <h1 class="text-lg sm:text-xl font-extrabold tracking-tight">🎬 Phim Hoạt Hình Hóa 11 — Xem Từng Cảnh Là Hiểu Gốc</h1>
+      <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Mỗi cảnh chỉ giải thích đúng 1 quy luật bằng chuyển động thật • Tự động chạy như video</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-1.5">
+      <button onclick="openPoster()" class="act-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)]">🗺️ Sơ đồ ảnh</button>
+      <button onclick="toggleTheme()" id="theme-btn" class="act-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--card)] border border-[var(--border)]">🌙 Tối</button>
+      <button onclick="prevScene()" class="act-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--card)] border border-[var(--border)]">◀ Trước</button>
+      <button onclick="replayScene()" class="act-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--card)] border border-[var(--border)]">↻ Xem lại</button>
+      <button onclick="nextScene()" class="act-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm">Cảnh tiếp ▶</button>
+    </div>
+  </div>
+
+  <!-- 6 Scene Stepper Strip -->
+  <div class="flex gap-1.5 overflow-x-auto whitespace-nowrap pb-1 scrollbar-thin" id="scene-strip">
+    <button onclick="goScene(0)" id="sbtn-0" class="scene-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)]">1. Cân bằng là gì?</button>
+    <button onclick="goScene(1)" id="sbtn-1" class="scene-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)]">2. Viết Kc &amp; Bỏ rắn (s)</button>
+    <button onclick="goScene(2)" id="sbtn-2" class="scene-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)]">3. Ép Áp suất (Piston)</button>
+    <button onclick="goScene(3)" id="sbtn-3" class="scene-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)]">4. Nóng / Lạnh &amp; Xúc tác</button>
+    <button onclick="goScene(4)" id="sbtn-4" class="scene-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)]">5. Acid – Base &amp; pH 100×</button>
+    <button onclick="goScene(5)" id="sbtn-5" class="scene-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)]">6. N≡N &amp; NH₃</button>
+  </div>
+
+  <!-- Main Cinema Stage -->
+  <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden shadow-sm">
+    <!-- Top Scene Bar -->
+    <div class="px-4 py-2.5 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+      <div class="text-sm font-bold" id="scene-title">Cảnh 1: Trạng thái cân bằng là gì?</div>
+      <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]" id="scene-exam-tag">Giải quyết: Câu 1</span>
+    </div>
+
+    <!-- Canvas Viewport -->
+    <div class="relative w-full h-[350px] sm:h-[400px]">
+      <canvas id="stage"></canvas>
+    </div>
+
+    <!-- Live Subtitle Bar -->
+    <div class="px-4 py-3 border-t border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] space-y-2.5">
+      <div class="flex items-start justify-between gap-3">
+        <div class="text-xs sm:text-sm font-semibold leading-snug" id="subtitle">...</div>
+        <button onclick="togglePause()" id="pause-btn" class="act-btn px-2.5 py-1 rounded-md text-xs font-bold bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] shrink-0">⏸ Dừng</button>
+      </div>
+      <!-- Interactive Sub-Mode Controls per Scene -->
+      <div id="scene-controls" class="flex flex-wrap items-center gap-2 pt-0.5"></div>
+    </div>
+  </div>
+
+  <!-- Footer tip -->
+  <p class="text-center text-xs text-[var(--muted-foreground)] pt-1">
+    Mẹo: Dùng phím mũi tên <b>← / →</b> trên máy tính hoặc vuốt ngang thanh cảnh trên điện thoại để chuyển cảnh nhanh.
+  </p>
+
+</div>
+
+<!-- Poster Modal -->
+<div id="poster-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center" onclick="if(event.target===this) closePoster()">
+  <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl max-w-5xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+    <div class="px-4 py-2.5 border-b border-[var(--border)] flex items-center justify-between gap-2">
+      <span class="text-sm font-bold">🗺️ Sơ Đồ Kiến Thức Tổng Quát Hóa 11</span>
+      <div class="flex items-center gap-2">
+        <a href="so-do-kien-thuc-hoa-11.png" download class="act-btn px-3 py-1 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">⬇ Tải ảnh về máy</a>
+        <button onclick="closePoster()" class="act-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-[var(--secondary)] border border-[var(--border)]">✕ Đóng</button>
+      </div>
+    </div>
+    <div class="overflow-auto p-2 bg-[var(--background)] flex-1 flex items-center justify-center">
+      <img src="so-do-kien-thuc-hoa-11.png" alt="Sơ đồ kiến thức tổng quát Hóa 11" class="max-w-full h-auto rounded-lg" />
+    </div>
+  </div>
+</div>
+
+<script>
+// ==================== THEME TOGGLE ====================
+function toggleTheme() {
+  const html = document.documentElement;
+  const goingDark = !html.classList.contains('dark');
+  html.classList.toggle('dark', goingDark);
+  html.classList.toggle('light', !goingDark);
+  document.getElementById('theme-btn').textContent = goingDark ? '☀️ Sáng' : '🌙 Tối';
+}
+function openPoster() { document.getElementById('poster-modal').classList.remove('hidden'); }
+function closePoster() { document.getElementById('poster-modal').classList.add('hidden'); }
+
+// ==================== UTILITIES & THEME ====================
+const canvas = document.getElementById('stage');
+const ctx = canvas.getContext('2d');
+let W = 800, H = 380;
+
+function resize() {
+  const r = canvas.parentElement.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  W = Math.max(300, r.width);
+  H = Math.max(260, r.height);
+  canvas.width = Math.floor(W * dpr);
+  canvas.height = Math.floor(H * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+window.addEventListener('resize', resize);
+
+function getTheme() {
+  const cs = getComputedStyle(document.documentElement);
+  const isLight = !document.documentElement.classList.contains('dark');
+  const fg = cs.getPropertyValue('--foreground').trim() || (isLight ? '#0f172a' : '#f8fafc');
+  const muted = cs.getPropertyValue('--muted-foreground').trim() || (isLight ? '#475569' : '#94a3b8');
+  const border = cs.getPropertyValue('--border').trim() || (isLight ? '#cbd5e1' : '#334155');
+  const card = cs.getPropertyValue('--card').trim() || (isLight ? '#ffffff' : '#1e293b');
+  return {
+    isLight, fg, muted, border, card,
+    boxBg: isLight ? 'rgba(15,23,42,0.035)' : 'rgba(255,255,255,0.045)',
+    trackBg: isLight ? '#e2e8f0' : '#334155',
+    darkText: fg,
+  };
+}
+
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function lerp(a, b, t) { return a + (b - a) * clamp(t, 0, 1); }
+function easeInOut(t) { t = clamp(t, 0, 1); return t < 0.5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2)/2; }
+function easeOutBack(t) { t = clamp(t, 0, 1); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); }
+
+function roundRect(x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+}
+
+function drawAtom(x, y, r, color, label, textColor = '#ffffff') {
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.fillStyle = color;
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(x - r * 0.28, y - r * 0.28, r * 0.28, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(255,255,255,0.35)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.stroke();
+  if (label) {
+    ctx.fillStyle = textColor;
+    ctx.font = `bold ${Math.max(10, Math.round(r * 0.92))}px sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(label, x, y + 0.5);
+  }
+  ctx.restore();
+}
+
+function drawNO2(x, y, scale = 1, angle = 0) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(angle);
+  ctx.scale(scale, scale);
+  ctx.strokeStyle = '#9a3412';
+  ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(-13, 6); ctx.lineTo(0, -4); ctx.lineTo(13, 6); ctx.stroke();
+  drawAtom(-13, 6, 8, '#ea580c', 'O');
+  drawAtom(13, 6, 8, '#ea580c', 'O');
+  drawAtom(0, -4, 10, '#9a3412', 'N');
+  ctx.restore();
+}
+
+function drawN2O4(x, y, scale = 1, splitGap = 0) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(scale, scale);
+  const g = splitGap;
+  if (g < 18) {
+    ctx.strokeStyle = '#64748b';
+    ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(-11 - g, 0); ctx.lineTo(11 + g, 0); ctx.stroke();
+  }
+  drawNO2(-14 - g, 0, 0.92, -Math.PI / 2);
+  drawNO2(14 + g, 0, 0.92, Math.PI / 2);
+  ctx.restore();
+}
+
+function drawArrow(x1, y1, x2, y2, color, width = 4, head = 11) {
+  const ang = Math.atan2(y2 - y1, x2 - x1);
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color;
+  ctx.lineWidth = width;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(x1, y1);
+  ctx.lineTo(x2 - Math.cos(ang) * head * 0.6, y2 - Math.sin(ang) * head * 0.6);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(ang - 0.5), y2 - head * Math.sin(ang - 0.5));
+  ctx.lineTo(x2 - head * Math.cos(ang + 0.5), y2 - head * Math.sin(ang + 0.5));
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
+// ==================== SCENE CONTROLLER ====================
+let curScene = 0;
+let sceneTime = 0;
+let paused = false;
+let lastFrame = performance.now();
+
+const sub = {
+  s0_cat: false,
+  s1_mode: 'general',
+  s2_mode: 'compress',
+  s3_mode: 'heat',
+  s4_mode: 'nh3',
+  s5_mode: 'triple',
+};
+
+const SCENES = [
+  {
+    title: 'Cảnh 1: Cân bằng hóa học là gì? (Hiểu trong 5 giây)',
+    exam: 'Đề 2: Câu 1 • Đề 3: Câu 13',
+    controls: () => `
+      <button onclick="setSub('s0_cat', false)" class="${btnCls(!sub.s0_cat)}">⚖️ Cân bằng thường</button>
+      <button onclick="setSub('s0_cat', true)"  class="${btnCls(sub.s0_cat)}">⚡ Bật Xúc tác (xem tốc độ 2 cầu)</button>
+    `
+  },
+  {
+    title: 'Cảnh 2: Quy tắc viết Kc — Xem hệ số tự bay lên làm SỐ MŨ',
+    exam: 'Đề 2: Câu 2, 16a • Đề 3: Câu 2, 3, 15a, 16a',
+    controls: () => `
+      <button onclick="setSub('s1_mode', 'general')" class="${btnCls(sub.s1_mode === 'general')}">📐 Công thức chung (aA + bB ⇌ cC)</button>
+      <button onclick="setSub('s1_mode', 'solid')"   class="${btnCls(sub.s1_mode === 'solid')}">🧱 Bẫy chất RẮN CaCO₃(s)</button>
+    `
+  },
+  {
+    title: 'Cảnh 3: Ép Áp suất — Tận mắt thấy 2 hạt NO₂ va nhau ghép thành 1 N₂O₄!',
+    exam: 'Đề 2: Câu 3, 13, 15b • Đề 3: Câu 1, 4, 13b, 15b',
+    controls: () => `
+      <button onclick="setSub('s2_mode', 'compress')" class="${btnCls(sub.s2_mode === 'compress')}">⬇️ Ép Piston (Tăng P → Ít khí)</button>
+      <button onclick="setSub('s2_mode', 'expand')"   class="${btnCls(sub.s2_mode === 'expand')}">⬆️ Kéo Piston (Giảm P → Nhiều khí)</button>
+      <button onclick="setSub('s2_mode', 'equal')"    class="${btnCls(sub.s2_mode === 'equal')}">🛑 Bẫy 2 khí = 2 khí (H₂ + I₂ ⇌ 2HI)</button>
+    `
+  },
+  {
+    title: 'Cảnh 4: Nhiệt độ ("Tăng THU – Giảm TỎA") & Đổi màu NO₂ nâu đỏ',
+    exam: 'Đề 2: Câu 4, 5, 15c,d • Đề 3: Câu 5, 13c,d, 15c',
+    controls: () => `
+      <button onclick="setSub('s3_mode', 'heat')" class="${btnCls(sub.s3_mode === 'heat')}">🔥 Đun nóng (↑T → Tách đôi → Nâu đậm)</button>
+      <button onclick="setSub('s3_mode', 'cool')" class="${btnCls(sub.s3_mode === 'cool')}">❄️ Làm lạnh (↓T → Ghép đôi → Nhạt màu)</button>
+      <button onclick="setSub('s3_mode', 'cat')"  class="${btnCls(sub.s3_mode === 'cat')}">⚡ Thêm Xúc tác (Không đổi màu!)</button>
+    `
+  },
+  {
+    title: 'Cảnh 5: H⁺ đứt liên kết bay sang Base & Cốc pH=3 đặc gấp 100× pH=5',
+    exam: 'Đề 2: Câu 6, 7, 8, 14, 17, 18 • Đề 3: Câu 6, 7, 8, 14, 17, 18',
+    controls: () => `
+      <button onclick="setSub('s4_mode', 'nh3')"   class="${btnCls(sub.s4_mode === 'nh3')}">🎯 NH₃ + H₂O (NH₃ là Base)</button>
+      <button onclick="setSub('s4_mode', 'hcl')"   class="${btnCls(sub.s4_mode === 'hcl')}">🎯 HCl + H₂O (HCl là Acid)</button>
+      <button onclick="setSub('s4_mode', 'ph100')" class="${btnCls(sub.s4_mode === 'ph100')}">🧪 So sánh pH=3 vs pH=5 (100 lần!)</button>
+    `
+  },
+  {
+    title: 'Cảnh 6: Sức mạnh N≡N, Số oxi hóa 0 → −3 và Nam châm electron :NH₃',
+    exam: 'Đề 2: Câu 9–12, 19 • Đề 3: Câu 9–12, 19',
+    controls: () => `
+      <button onclick="setSub('s5_mode', 'triple')" class="${btnCls(sub.s5_mode === 'triple')}">🔒 1. Liên kết ba N≡N (78% KK)</button>
+      <button onclick="setSub('s5_mode', 'redox')"  class="${btnCls(sub.s5_mode === 'redox')}">🔥 2. N₂ + 3H₂ ⇌ 2NH₃ (0 → −3)</button>
+      <button onclick="setSub('s5_mode', 'base')"   class="${btnCls(sub.s5_mode === 'base')}">🧲 3. :NH₃ hút H⁺ → Quỳ XANH</button>
+    `
+  }
+];
+
+function btnCls(active) {
+  return active
+    ? 'act-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm'
+    : 'act-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]';
+}
+
+function setSub(key, val) {
+  sub[key] = val;
+  sceneTime = 0;
+  paused = false;
+  document.getElementById('pause-btn').textContent = '⏸ Dừng';
+  renderControls();
+}
+
+function renderControls() {
+  document.getElementById('scene-controls').innerHTML = SCENES[curScene].controls();
+}
+
+function goScene(idx) {
+  curScene = (idx + SCENES.length) % SCENES.length;
+  sceneTime = 0;
+  paused = false;
+  document.getElementById('pause-btn').textContent = '⏸ Dừng';
+  document.getElementById('scene-title').textContent = SCENES[curScene].title;
+  document.getElementById('scene-exam-tag').textContent = SCENES[curScene].exam;
+  for (let i = 0; i < SCENES.length; i++) {
+    const b = document.getElementById('sbtn-' + i);
+    if (i === curScene) {
+      b.style.backgroundColor = 'var(--primary)';
+      b.style.color = 'var(--primary-foreground)';
+      b.style.borderColor = 'var(--primary)';
+    } else {
+      b.style.backgroundColor = 'var(--card)';
+      b.style.color = 'var(--foreground)';
+      b.style.borderColor = 'var(--border)';
+    }
+  }
+  renderControls();
+}
+
+function nextScene() { goScene(curScene + 1); }
+function prevScene() { goScene(curScene - 1); }
+function replayScene() { sceneTime = 0; paused = false; document.getElementById('pause-btn').textContent = '⏸ Dừng'; }
+function togglePause() {
+  paused = !paused;
+  document.getElementById('pause-btn').textContent = paused ? '▶ Tiếp tục' : '⏸ Dừng';
+}
+
+window.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') nextScene();
+  else if (e.key === 'ArrowLeft') prevScene();
+  else if (e.key === 'Escape') closePoster();
+});
+
+function setSubText(txt) {
+  const el = document.getElementById('subtitle');
+  if (el.textContent !== txt) el.textContent = txt;
+}
+
+// ==================== SCENE 0: DYNAMIC EQUILIBRIUM ====================
+function drawScene0(t, th) {
+  const leftX = W * 0.20, rightX = W * 0.80, cy = H * 0.48;
+  const tankW = Math.min(170, W * 0.25), tankH = 175;
+  const speed = sub.s0_cat ? 1.55 : 0.55;
+
+  const drawTank = (cx, title, countLabel, fillColor, accent) => {
+    roundRect(cx - tankW/2, cy - tankH/2, tankW, tankH, 16);
+    ctx.fillStyle = th.boxBg;
+    ctx.fill();
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+
+    const levelH = cx < W/2 ? tankH * 0.62 : tankH * 0.44;
+    roundRect(cx - tankW/2 + 4, cy + tankH/2 - levelH, tankW - 8, levelH - 4, 12);
+    ctx.fillStyle = fillColor;
+    ctx.fill();
+
+    ctx.save();
+    ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(cx - tankW/2 - 6, cy + tankH/2 - levelH);
+    ctx.lineTo(cx + tankW/2 + 6, cy + tankH/2 - levelH);
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = th.fg;
+    ctx.font = 'bold 13px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(title, cx, cy - tankH/2 - 14);
+    ctx.fillStyle = accent;
+    ctx.font = 'bold 12px sans-serif';
+    ctx.fillText(countLabel, cx, cy + tankH/2 + 18);
+  };
+
+  drawTank(leftX, 'BÊN TRÁI (Chất đầu)', 'Mức chất KHÔNG ĐỔI', 'rgba(59,130,246,0.22)', '#2563eb');
+  drawTank(rightX, 'BÊN PHẢI (Sản phẩm)', 'Mức chất KHÔNG ĐỔI', 'rgba(16,185,129,0.22)', '#059669');
+
+  const bLeft = leftX + tankW/2 + 8;
+  const bRight = rightX - tankW/2 - 8;
+  const topY = cy - 38;
+  const botY = cy + 38;
+
+  [topY, botY].forEach((by, idx) => {
+    roundRect(bLeft, by - 14, bRight - bLeft, 28, 14);
+    ctx.fillStyle = sub.s0_cat ? 'rgba(245,158,11,0.22)' : th.trackBg;
+    ctx.fill();
+    if (sub.s0_cat) {
+      ctx.strokeStyle = '#f59e0b';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+    ctx.fillStyle = idx === 0 ? '#10b981' : '#3b82f6';
+    ctx.font = 'bold 12px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(idx === 0 ? 'Chiều THUẬN  ───▶' : '◀───  Chiều NGHỊCH', W / 2, idx === 0 ? by - 24 : by + 28);
+  });
+
+  const nDots = 4;
+  for (let i = 0; i < nDots; i++) {
+    const pFwd = ((t * speed + i / nDots) % 1);
+    drawAtom(lerp(bLeft + 14, bRight - 14, pFwd), topY, 10, '#10b981', '→');
+    const pRev = ((t * speed + i / nDots) % 1);
+    drawAtom(lerp(bRight - 14, bLeft + 14, pRev), botY, 10, '#3b82f6', '←');
+  }
+
+  const badgeW = sub.s0_cat ? 310 : 280;
+  roundRect(W/2 - badgeW/2, H - 54, badgeW, 34, 17);
+  ctx.fillStyle = sub.s0_cat ? 'rgba(245,158,11,0.2)' : 'rgba(16,185,129,0.16)';
+  ctx.fill();
+  ctx.strokeStyle = sub.s0_cat ? '#f59e0b' : '#10b981';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+  ctx.fillStyle = th.fg;
+  ctx.font = 'bold 13px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(sub.s0_cat ? '⚡ v thuận = v nghịch (cùng NHANH GẤP 3!)' : '⚖️ v thuận = v nghịch (đi vào = đi ra)', W/2, H - 37);
+
+  setSubText(sub.s0_cat
+    ? '⚡ Nhìn 2 cây cầu: Xúc tác biến CẢ 2 CHIỀU thành đường cao tốc! Mức chất 2 bên KHÔNG ĐỔI → Xúc tác chỉ giúp nhanh đạt cân bằng!'
+    : '👀 Nhìn 2 bình: 1 hạt chạy sang phải thì đúng 1 hạt chạy về trái! Phản ứng KHÔNG dừng lại, nhưng mức chất 2 bên giữ nguyên (chú ý: không cần cao bằng nhau!).');
+}
+
+// ==================== SCENE 1: Kc ANIMATION ====================
+function drawScene1(t, th) {
+  const cyc = t % 7.0;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+
+  if (sub.s1_mode === 'general') {
+    const pMove = easeInOut((cyc - 1.2) / 1.8);
+    const pExp  = easeOutBack((cyc - 3.2) / 1.3);
+
+    ctx.fillStyle = th.muted;
+    ctx.font = 'bold 13px sans-serif';
+    ctx.fillText('Phương trình ví dụ (giống Câu 2):', W / 2, 30);
+
+    ctx.font = 'bold 24px sans-serif';
+    ctx.fillStyle = '#3b82f6'; ctx.fillText('A', W/2 - 125, 68);
+    ctx.fillStyle = th.muted;  ctx.fillText('+', W/2 - 92, 68);
+    ctx.fillStyle = '#ef4444'; ctx.fillText('2', W/2 - 64, 68);
+    ctx.fillStyle = '#3b82f6'; ctx.fillText('B', W/2 - 44, 68);
+    ctx.fillStyle = th.fg;     ctx.fillText('⇌', W/2, 68);
+    ctx.fillStyle = '#ef4444'; ctx.fillText('3', W/2 + 44, 68);
+    ctx.fillStyle = '#10b981'; ctx.fillText('C', W/2 + 66, 68);
+
+    ctx.font = 'bold 12px sans-serif';
+    ctx.fillStyle = '#3b82f6'; ctx.fillText('BÊN TRÁI → xuống DƯỚI', W/2 - 84, 98);
+    ctx.fillStyle = '#10b981'; ctx.fillText('BÊN PHẢI → lên TRÊN', W/2 + 56, 98);
+
+    const fx = W / 2 + 25, fy = H * 0.62;
+    ctx.fillStyle = th.fg;
+    ctx.font = 'bold 26px sans-serif';
+    ctx.fillText('Kc  =', fx - 125, fy);
+
+    const barW = 190 * clamp(pMove * 1.4, 0, 1);
+    ctx.strokeStyle = th.fg;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(fx - barW/2, fy);
+    ctx.lineTo(fx + barW/2, fy);
+    ctx.stroke();
+
+    const cx = lerp(W/2 + 66, fx - 8, pMove);
+    const cyPos = lerp(68, fy - 34, pMove);
+    ctx.fillStyle = '#10b981';
+    ctx.font = 'bold 26px sans-serif';
+    ctx.fillText(pMove > 0.35 ? '[C]' : 'C', cx, cyPos);
+
+    const e3x = pMove < 1 ? lerp(W/2 + 44, fx - 38, pMove) : lerp(fx - 38, fx + 20, pExp);
+    const e3y = pMove < 1 ? lerp(68, fy - 34, pMove) : lerp(fy - 34, fy - 48, pExp);
+    ctx.fillStyle = '#ef4444';
+    ctx.font = `bold ${Math.round(lerp(24, 18, clamp(pExp,0,1)))}px sans-serif`;
+    ctx.fillText('3', e3x, e3y);
+
+    const ax = lerp(W/2 - 125, fx - 44, pMove);
+    const ay = lerp(68, fy + 38, pMove);
+    ctx.fillStyle = '#3b82f6';
+    ctx.font = 'bold 26px sans-serif';
+    ctx.fillText(pMove > 0.35 ? '[A]' : 'A', ax, ay);
+
+    const bx = lerp(W/2 - 44, fx + 28, pMove);
+    const by = lerp(68, fy + 38, pMove);
+    ctx.fillText(pMove > 0.35 ? '[B]' : 'B', bx, by);
+
+    const e2x = pMove < 1 ? lerp(W/2 - 64, fx - 2, pMove) : lerp(fx - 2, fx + 56, pExp);
+    const e2y = pMove < 1 ? lerp(68, fy + 38, pMove) : lerp(fy + 38, fy + 24, pExp);
+    ctx.fillStyle = '#ef4444';
+    ctx.font = `bold ${Math.round(lerp(24, 18, clamp(pExp,0,1)))}px sans-serif`;
+    ctx.fillText('2', e2x, e2y);
+
+    if (cyc > 3.2 && cyc < 5.6) {
+      ctx.save();
+      ctx.strokeStyle = '#ef4444';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(fx - 34, fy - 48);
+      ctx.quadraticCurveTo(fx - 8, fy - 76, fx + 14, fy - 56);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    setSubText(cyc < 1.3
+      ? 'Bước 1: Nhìn chất BÊN PHẢI (xanh lá) và chất BÊN TRÁI (xanh dương)...'
+      : cyc < 3.2
+        ? 'Bước 2: BÊN PHẢI bay lên TỬ SỐ, BÊN TRÁI bay xuống MẪU SỐ!'
+        : 'Bước 3: Các HỆ SỐ (đỏ) tự nhảy vút lên góc trên thành SỐ MŨ! Xong biểu thức Kc!');
+
+  } else {
+    const pFall = easeInOut((cyc - 1.2) / 1.5);
+    const pRise = easeInOut((cyc - 2.6) / 1.4);
+
+    ctx.fillStyle = th.muted;
+    ctx.font = 'bold 13px sans-serif';
+    ctx.fillText('Bẫy cực hay thi (Câu 3 Đề 3): Phương trình có chất RẮN (s)!', W/2, 28);
+
+    const yFloor = H - 62;
+    const drawSolidBlock = (x, label, dropP) => {
+      const y = lerp(82, yFloor, dropP);
+      ctx.save();
+      ctx.translate(x, y);
+      if (dropP > 0.1 && dropP < 0.95) ctx.rotate(dropP * 0.25);
+      roundRect(-56, -22, 112, 44, 10);
+      ctx.fillStyle = '#64748b';
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 15px sans-serif';
+      ctx.fillText('🧱 ' + label, 0, 0);
+      if (dropP > 0.85) {
+        ctx.strokeStyle = '#ef4444';
+        ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(-48, -18); ctx.lineTo(48, 18); ctx.moveTo(48, -18); ctx.lineTo(-48, 18); ctx.stroke();
+      }
+      ctx.restore();
+    };
+
+    drawSolidBlock(W * 0.25, 'CaCO₃(s)', pFall);
+    drawSolidBlock(W * 0.52, 'CaO(s)', pFall);
+
+    ctx.fillStyle = th.muted;
+    ctx.font = 'bold 20px sans-serif';
+    ctx.fillText('⇌', W * 0.39, 82);
+    ctx.fillText('+', W * 0.65, 82);
+
+    const gx = lerp(W * 0.78, W * 0.56, pRise);
+    const gy = lerp(82, H * 0.52, pRise);
+    roundRect(gx - 54, gy - 22, 108, 44, 22);
+    ctx.fillStyle = '#10b981';
+    ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 16px sans-serif';
+    ctx.fillText(pRise > 0.5 ? '[CO₂]' : '☁️ CO₂(g)', gx, gy);
+
+    if (pRise > 0.4) {
+      ctx.save();
+      ctx.globalAlpha = clamp((pRise - 0.4) / 0.5, 0, 1);
+      ctx.fillStyle = th.fg;
+      ctx.font = 'bold 26px sans-serif';
+      ctx.fillText('Kc  =', W * 0.56 - 95, H * 0.52);
+      ctx.restore();
+    }
+
+    ctx.fillStyle = '#ef4444';
+    ctx.font = 'bold 12px sans-serif';
+    if (pFall > 0.8) {
+      ctx.fillText('❌ Chất RẮN (s) nặng quá rơi xuống đáy → GẠCH BỎ KHỎI Kc!', W * 0.38, H - 20);
+    }
+
+    setSubText(cyc < 2.5
+      ? '🧱 Nhìn 2 cục đá (s) CaCO₃ và CaO: vì là chất RẮN nên rơi xuống đáy và bị GẠCH BỎ khỏi Kc!'
+      : '☁️ Chỉ còn mỗi khí CO₂(g) bay được vào công thức ⇒ Kc = [CO₂]! (Nhìn là chọn ngay đáp án B Câu 3 Đề 3!)');
+  }
+}
+
+// ==================== SCENE 2: PRESSURE PISTON ====================
+function drawScene2(t, th) {
+  const cyc = t % 6.5;
+  const p = easeInOut((cyc - 0.8) / 2.2);
+  const boxX = 36, boxW = W - 72, topY = 36, botY = H - 36;
+
+  if (sub.s2_mode === 'equal') {
+    const pistonY = lerp(topY + 24, topY + 125, p);
+    ctx.fillStyle = 'rgba(139, 92, 246, 0.12)';
+    ctx.fillRect(boxX, pistonY, boxW, botY - pistonY);
+    ctx.strokeStyle = th.border; ctx.lineWidth = 3;
+    ctx.strokeRect(boxX, topY, boxW, botY - topY);
+    ctx.fillStyle = '#64748b';
+    ctx.fillRect(boxX + 2, pistonY - 14, boxW - 4, 14);
+    ctx.fillRect(W/2 - 12, 4, 24, pistonY - 18);
+
+    const midY = (pistonY + botY) / 2;
+    const bounce = Math.sin(t * 4) * 8;
+    drawAtom(W*0.24 - 7, midY + bounce, 9, '#0ea5e9', 'H');
+    drawAtom(W*0.24 + 7, midY + bounce, 9, '#0ea5e9', 'H');
+    drawAtom(W*0.42 - 9, midY - bounce, 12, '#9333ea', 'I');
+    drawAtom(W*0.42 + 9, midY - bounce, 12, '#9333ea', 'I');
+    drawAtom(W*0.64 - 8, midY + bounce, 12, '#9333ea', 'I');
+    drawAtom(W*0.64 + 8, midY + bounce, 8, '#0ea5e9', 'H');
+    drawAtom(W*0.78 - 8, midY - bounce, 12, '#9333ea', 'I');
+    drawAtom(W*0.78 + 8, midY - bounce, 8, '#0ea5e9', 'H');
+
+    roundRect(W/2 - 175, botY - 46, 350, 34, 10);
+    ctx.fillStyle = th.card; ctx.fill();
+    ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = '#ef4444'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('🛑 Trái (1+1 = 2 khí) = Phải (2 khí) ⇒ KHÔNG CHUYỂN DỊCH!', W/2, botY - 29);
+
+    setSubText('🛑 BẪY ÁP SUẤT (Câu 4 Đề 3): Dù ép chặt Piston đến đâu, bên Trái vẫn 2 khí, bên Phải vẫn 2 khí — chui sang bên nào cũng chật như nhau ⇒ KHÔNG chuyển dịch!');
+    return;
+  }
+
+  const isCompress = sub.s2_mode === 'compress';
+  const pistonY = isCompress ? lerp(topY + 20, topY + 125, p) : lerp(topY + 125, topY + 20, p);
+  const mergeP = isCompress ? easeInOut((cyc - 1.6) / 1.8) : 1 - easeInOut((cyc - 1.6) / 1.8);
+
+  const brownAlpha = lerp(0.46, 0.08, mergeP);
+  ctx.fillStyle = `rgba(180, 62, 12, ${brownAlpha.toFixed(2)})`;
+  ctx.fillRect(boxX, pistonY, boxW, botY - pistonY);
+
+  ctx.strokeStyle = th.border; ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(boxX, topY); ctx.lineTo(boxX, botY); ctx.lineTo(boxX + boxW, botY); ctx.lineTo(boxX + boxW, topY);
+  ctx.stroke();
+
+  ctx.fillStyle = '#64748b';
+  ctx.fillRect(boxX + 2, pistonY - 14, boxW - 4, 14);
+  ctx.fillRect(W/2 - 12, 4, 24, Math.max(4, pistonY - 18));
+  if (p > 0.05 && p < 0.95) {
+    drawArrow(W/2 + 34, isCompress ? pistonY - 46 : pistonY - 16, W/2 + 34, isCompress ? pistonY - 16 : pistonY - 46, isCompress ? '#ef4444' : '#3b82f6', 4, 10);
+  }
+
+  const pairs = [
+    { cx: W * 0.26, cy: lerp(pistonY + 55, botY - 75, 0.35) },
+    { cx: W * 0.50, cy: lerp(pistonY + 55, botY - 75, 0.65) },
+    { cx: W * 0.74, cy: lerp(pistonY + 55, botY - 75, 0.38) },
+  ];
+
+  pairs.forEach((pr, idx) => {
+    const wob = Math.sin(t * 3 + idx * 2) * 5;
+    const sep = lerp(44, 0, mergeP);
+    if (mergeP < 0.85) {
+      drawNO2(pr.cx - sep, pr.cy + wob, 0.95, lerp(0, -Math.PI/2, mergeP));
+      drawNO2(pr.cx + sep, pr.cy - wob, 0.95, lerp(0,  Math.PI/2, mergeP));
+      if (mergeP > 0.65 && mergeP < 0.85) {
+        ctx.beginPath();
+        ctx.arc(pr.cx, pr.cy, 24, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(250, 204, 21, 0.55)';
+        ctx.fill();
+      }
+    } else {
+      roundRect(pr.cx - 34, pr.cy + wob - 20, 68, 40, 20);
+      ctx.fillStyle = 'rgba(148,163,184,0.28)';
+      ctx.fill();
+      ctx.strokeStyle = '#64748b';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      drawN2O4(pr.cx, pr.cy + wob, 0.88, 0);
+    }
+  });
+
+  const gasCount = mergeP > 0.75 ? 3 : 6;
+  roundRect(boxX + 12, botY - 38, 225, 28, 8);
+  ctx.fillStyle = th.card; ctx.fill();
+  ctx.strokeStyle = th.border; ctx.lineWidth = 1.5; ctx.stroke();
+  ctx.fillStyle = th.fg; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText(`Số phân tử khí: ${gasCount} hạt (${mergeP > 0.75 ? 'ÍT KHÍ' : 'NHIỀU KHÍ'})`, boxX + 22, botY - 24);
+
+  roundRect(boxX + boxW - 210, botY - 38, 198, 28, 8);
+  ctx.fillStyle = isCompress ? 'rgba(16,185,129,0.2)' : 'rgba(234,88,12,0.2)'; ctx.fill();
+  ctx.fillStyle = isCompress ? '#059669' : '#c2410c';
+  ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText(isCompress ? '➔ Chiều THUẬN (tạo N₂O₄)' : '⬅ Chiều NGHỊCH (tạo NO₂)', boxX + boxW - 111, botY - 24);
+
+  setSubText(isCompress
+    ? '⬇️ ÉP PISTON (Tăng P): Bình chật quá! 2 hạt NO₂ lao vào ghép thành 1 hạt N₂O₄ (6 khí → 3 khí cho đỡ chật) ⇒ Chuyển dịch chiều THUẬN!'
+    : '⬆️ KÉO PISTON (Giảm P): Bình rộng thênh thang! Mỗi hạt N₂O₄ tách đôi thành 2 NO₂ (3 khí → 6 khí) ⇒ Chuyển dịch chiều NGHỊCH!');
+}
+
+// ==================== SCENE 3: TEMPERATURE & CATALYST ====================
+function drawScene3(t, th) {
+  const cyc = t % 6.0;
+  const p = easeInOut((cyc - 0.6) / 2.2);
+  const mode = sub.s3_mode;
+
+  const boxX = 95, boxW = W - 130, topY = 34, botY = H - 62;
+
+  const tx = 44, tTop = 55, tBot = botY - 20;
+  roundRect(tx - 10, tTop, 20, tBot - tTop, 10);
+  ctx.fillStyle = th.trackBg; ctx.fill();
+  ctx.strokeStyle = th.border; ctx.lineWidth = 2; ctx.stroke();
+  const mercH = mode === 'heat' ? lerp(0.45, 0.92, p) : mode === 'cool' ? lerp(0.65, 0.18, p) : 0.5;
+  const mColor = mode === 'heat' ? '#ef4444' : mode === 'cool' ? '#0ea5e9' : '#f59e0b';
+  roundRect(tx - 6, tBot - (tBot - tTop) * mercH, 12, (tBot - tTop) * mercH, 6);
+  ctx.fillStyle = mColor; ctx.fill();
+  ctx.beginPath(); ctx.arc(tx, tBot + 6, 16, 0, Math.PI * 2); ctx.fillStyle = mColor; ctx.fill();
+  ctx.fillStyle = th.fg; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText(mode === 'heat' ? '↑ T°' : mode === 'cool' ? '↓ T°' : 'T° = 0', tx, tTop - 14);
+
+  const splitP = mode === 'heat' ? p : mode === 'cool' ? (1 - p) : 0.5;
+  const brownA = lerp(0.08, 0.48, splitP);
+  ctx.fillStyle = `rgba(180, 62, 12, ${brownA.toFixed(2)})`;
+  roundRect(boxX, topY, boxW, botY - topY, 16);
+  ctx.fill();
+  ctx.strokeStyle = th.border; ctx.lineWidth = 2.5; ctx.stroke();
+
+  ctx.fillStyle = th.fg;
+  ctx.font = 'bold 13px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('2NO₂ (nâu đỏ)  ⇌  N₂O₄ (không màu)   |   ΔH < 0 (Thuận TỎA • Nghịch THU)', boxX + boxW/2, topY + 22);
+
+  const speed = mode === 'cat' ? 3.2 : (mode === 'heat' ? 1.8 : 0.7);
+  const centers = [
+    { x: boxX + boxW * 0.25, y: (topY + botY) / 2 + 12 },
+    { x: boxX + boxW * 0.50, y: (topY + botY) / 2 + 12 },
+    { x: boxX + boxW * 0.75, y: (topY + botY) / 2 + 12 },
+  ];
+
+  centers.forEach((c, i) => {
+    const vib = Math.sin(t * 7 * speed + i) * (mode === 'heat' ? 6 : 3);
+    if (mode === 'cat') {
+      if (i === 1) drawN2O4(c.x + vib, c.y + Math.cos(t * 6 + i)*10, 0.95, 0);
+      else {
+        drawNO2(c.x - 24 + vib, c.y - 12, 0.9, 0);
+        drawNO2(c.x + 24 - vib, c.y + 14, 0.9, 0.3);
+      }
+    } else if (splitP > 0.25) {
+      const gap = lerp(0, 42, clamp((splitP - 0.25) / 0.75, 0, 1));
+      drawNO2(c.x - gap + vib, c.y - gap * 0.25, 0.95, lerp(-Math.PI/2, 0, splitP));
+      drawNO2(c.x + gap - vib, c.y + gap * 0.25, 0.95, lerp( Math.PI/2, 0, splitP));
+    } else {
+      drawN2O4(c.x + vib * 0.4, c.y, 0.95, 0);
+    }
+  });
+
+  ctx.font = '24px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  for (let i = 0; i < 4; i++) {
+    const ex = boxX + (i + 1) * (boxW / 5);
+    const ey = botY + 24 + Math.sin(t * 6 + i) * 3;
+    ctx.fillText(mode === 'heat' ? '🔥' : mode === 'cool' ? '❄️' : '⚡', ex, ey);
+  }
+  ctx.fillStyle = mColor;
+  ctx.font = 'bold 12px sans-serif';
+  const botText = mode === 'heat'
+    ? 'ĐUN NÓNG (↑T) → "Tăng THU" → N₂O₄ tách đôi thành 2NO₂ → MÀU NÂU ĐỎ ĐẬM LÊN!'
+    : mode === 'cool'
+      ? 'LÀM LẠNH (↓T) → "Giảm TỎA" → 2NO₂ ghép thành N₂O₄ → MÀU NHẠT DẦN!'
+      : 'XÚC TÁC (⚡) → Phân tử chạy vù vù nhưng MÀU BÌNH KHÔNG ĐỔI (không chuyển dịch, không đổi Kc)!';
+  ctx.fillText(botText, boxX + boxW/2, H - 14);
+
+  setSubText(mode === 'heat'
+    ? '🔥 Nhớ thần chú "Tăng THU – Giảm TỎA": Đun nóng (↑T) ép hệ chạy theo chiều THU nhiệt (chiều nghịch) → sinh nhiều NO₂ nâu đỏ!'
+    : mode === 'cool'
+      ? '❄️ Làm lạnh (↓T) ép hệ chạy theo chiều TỎA nhiệt (chiều thuận) → sinh nhiều N₂O₄ không màu → hỗn hợp NHẠT MÀU (Câu 5 Đề 3 = đáp án B)!'
+      : '⚡ Bật Xúc tác: Mọi thứ chỉ xảy ra NHANH HƠN để sớm cân bằng — KHÔNG dịch trái, KHÔNG dịch phải, KHÔNG làm tăng Kc!');
+}
+
+// ==================== SCENE 4: BRONSTED H+ & 100x pH ====================
+function drawScene4(t, th) {
+  const cyc = t % 5.5;
+  const p = easeInOut((cyc - 0.8) / 2.2);
+
+  if (sub.s4_mode === 'ph100') {
+    const bW = Math.min(250, W * 0.36), bH = 210;
+    const lx = W * 0.26, rx = W * 0.74, topY = 74;
+
+    const drawCup = (cx, ph, count) => {
+      roundRect(cx - bW/2, topY + 26, bW, bH - 26, 12);
+      ctx.fillStyle = ph === 3 ? 'rgba(239,68,68,0.22)' : 'rgba(239,68,68,0.07)';
+      ctx.fill();
+      ctx.strokeStyle = th.border; ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(cx - bW/2, topY); ctx.lineTo(cx - bW/2, topY + bH);
+      ctx.lineTo(cx + bW/2, topY + bH); ctx.lineTo(cx + bW/2, topY);
+      ctx.stroke();
+
+      for (let i = 0; i < count; i++) {
+        const seedX = ((i * 73) % 100) / 100;
+        const seedY = ((i * 37) % 100) / 100;
+        const px = cx - bW/2 + 16 + seedX * (bW - 32) + Math.sin(t * 2.5 + i) * 5;
+        const py = topY + 38 + seedY * (bH - 52) + Math.cos(t * 2.2 + i * 1.3) * 5;
+        ctx.beginPath();
+        ctx.arc(px, py, count === 1 ? 10 : 4.2, 0, Math.PI * 2);
+        ctx.fillStyle = '#ef4444';
+        ctx.fill();
+        if (count === 1) {
+          ctx.fillStyle = '#fff'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText('H⁺', px, py);
+        }
+      }
+
+      ctx.fillStyle = th.fg; ctx.font = 'bold 16px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(`Dung dịch pH = ${ph}`, cx, 32);
+      ctx.fillStyle = '#ef4444'; ctx.font = 'bold 13px sans-serif';
+      ctx.fillText(`[H⁺] = 10${ph === 3 ? '⁻³' : '⁻⁵'} M  (${count} hạt H⁺)`, cx, 54);
+    };
+
+    drawCup(lx, 3, 100);
+    drawCup(rx, 5, 1);
+
+    const scale = 1 + 0.06 * Math.sin(t * 5);
+    ctx.save();
+    ctx.translate(W / 2, topY + bH / 2);
+    ctx.scale(scale, scale);
+    roundRect(-52, -30, 104, 60, 16);
+    ctx.fillStyle = '#f59e0b'; ctx.fill();
+    ctx.fillStyle = '#ffffff'; ctx.font = 'bold 18px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('GẤP 100×', 0, -6);
+    ctx.font = 'bold 12px sans-serif';
+    ctx.fillText('(10² lần)', 0, 14);
+    ctx.restore();
+
+    ctx.fillStyle = th.fg; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('pH càng NHỎ → H⁺ càng ĐẶC! Lệch 1 đơn vị = gấp 10 lần • Lệch 2 đơn vị = gấp 100 lần!', W/2, H - 22);
+
+    setSubText('👀 Nhìn bằng mắt thường: Cốc pH = 3 có ĐÚNG 100 chấm đỏ H⁺, còn cốc pH = 5 chỉ có 1 chấm đỏ H⁺! ⇒ Đáp án Câu 7 Đề 3: Lớn hơn 100 lần!');
+    return;
+  }
+
+  const isNH3 = sub.s4_mode === 'nh3';
+  const leftX = W * 0.28, rightX = W * 0.72, cy = H * 0.50;
+
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = 'bold 14px sans-serif';
+  ctx.fillStyle = '#ef4444'; ctx.fillText('ACID = NHƯỜNG H⁺ (mất 1 H)', leftX, 34);
+  ctx.fillStyle = '#2563eb'; ctx.fillText('BASE = NHẬN H⁺ (thêm 1 H)', rightX, 34);
+
+  const hx = lerp(leftX + 38, rightX - 40, p);
+  const hy = cy - Math.sin(p * Math.PI) * 82;
+
+  if (isNH3) {
+    ctx.strokeStyle = th.border; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(leftX - 30, cy + 16); ctx.lineTo(leftX, cy); ctx.stroke();
+    if (p < 0.2) { ctx.beginPath(); ctx.moveTo(leftX, cy); ctx.lineTo(hx, hy); ctx.stroke(); }
+    drawAtom(leftX - 30, cy + 16, 13, '#0ea5e9', 'H');
+    drawAtom(leftX, cy, 24, '#ef4444', 'O');
+  } else {
+    if (p < 0.2) { ctx.strokeStyle = th.border; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(leftX, cy); ctx.lineTo(hx, hy); ctx.stroke(); }
+    drawAtom(leftX, cy, 26, '#16a34a', 'Cl');
+  }
+
+  if (isNH3) {
+    const hPts = [[24, -28], [34, 4], [20, 32]];
+    ctx.strokeStyle = th.border; ctx.lineWidth = 3.5;
+    hPts.forEach(([dx, dy]) => { ctx.beginPath(); ctx.moveTo(rightX, cy); ctx.lineTo(rightX + dx, cy + dy); ctx.stroke(); });
+    if (p > 0.85) { ctx.beginPath(); ctx.moveTo(rightX, cy); ctx.lineTo(hx, hy); ctx.stroke(); }
+    hPts.forEach(([dx, dy]) => drawAtom(rightX + dx, cy + dy, 12, '#0ea5e9', 'H'));
+    drawAtom(rightX, cy, 24, '#2563eb', 'N');
+  } else {
+    const hPts = [[28, -20], [28, 20]];
+    ctx.strokeStyle = th.border; ctx.lineWidth = 3.5;
+    hPts.forEach(([dx, dy]) => { ctx.beginPath(); ctx.moveTo(rightX, cy); ctx.lineTo(rightX + dx, cy + dy); ctx.stroke(); });
+    if (p > 0.85) { ctx.beginPath(); ctx.moveTo(rightX, cy); ctx.lineTo(hx, hy); ctx.stroke(); }
+    hPts.forEach(([dx, dy]) => drawAtom(rightX + dx, cy + dy, 12, '#0ea5e9', 'H'));
+    drawAtom(rightX, cy, 24, '#ef4444', 'O');
+  }
+
+  if (p > 0.05 && p < 0.95) {
+    ctx.beginPath(); ctx.arc(hx, hy, 20, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(245,158,11,0.3)'; ctx.fill();
+  }
+  drawAtom(hx, hy, 14, '#f59e0b', 'H⁺');
+
+  ctx.font = 'bold 16px sans-serif';
+  ctx.fillStyle = '#ef4444';
+  ctx.fillText(isNH3 ? (p > 0.5 ? 'H₂O  ➔  OH⁻' : 'H₂O') : (p > 0.5 ? 'HCl  ➔  Cl⁻' : 'HCl'), leftX, cy + 68);
+  ctx.fillStyle = '#2563eb';
+  ctx.fillText(isNH3 ? (p > 0.8 ? 'NH₃  ➔  NH₄⁺' : 'NH₃') : (p > 0.8 ? 'H₂O  ➔  H₃O⁺' : 'H₂O'), rightX, cy + 68);
+
+  ctx.fillStyle = th.fg; ctx.font = 'bold 13px sans-serif';
+  ctx.fillText(isNH3 ? 'Vì sinh ra OH⁻ nên dung dịch NH₃ có môi trường BASE (quỳ hóa XANH)!' : 'HCl mất H thành Cl⁻ (Acid) • H₂O thêm H thành H₃O⁺ (Base)', W/2, H - 26);
+
+  setSubText(isNH3
+    ? '👀 Xem hạt vàng H⁺ đứt khỏi H₂O bay sang bám vào NH₃! NH₃ nhận thêm H⁺ ⇒ NH₃ là BASE Brønsted (Câu 6 & 18 Đề 3)!'
+    : '👀 Xem hạt vàng H⁺ đứt khỏi HCl bay sang bám vào H₂O! HCl cho đi H⁺ ⇒ HCl là ACID, còn H₂O nhận H⁺ ⇒ H₂O là BASE!');
+}
+
+// ==================== SCENE 5: N2 & NH3 ====================
+function drawScene5(t, th) {
+  const cyc = t % 5.8;
+  const cy = H * 0.48;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+
+  if (sub.s5_mode === 'triple') {
+    const pieX = W * 0.22, pieY = cy;
+    ctx.beginPath(); ctx.moveTo(pieX, pieY);
+    ctx.arc(pieX, pieY, 64, -Math.PI/2, -Math.PI/2 + Math.PI * 2 * 0.78);
+    ctx.closePath(); ctx.fillStyle = '#2563eb'; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(pieX, pieY);
+    ctx.arc(pieX, pieY, 64, -Math.PI/2 + Math.PI * 2 * 0.78, -Math.PI/2 + Math.PI * 2);
+    ctx.closePath(); ctx.fillStyle = '#94a3b8'; ctx.fill();
+    ctx.fillStyle = '#ffffff'; ctx.font = 'bold 18px sans-serif';
+    ctx.fillText('78% N₂', pieX - 6, pieY + 6);
+    ctx.fillStyle = th.fg; ctx.font = 'bold 13px sans-serif';
+    ctx.fillText('Không khí', pieX, pieY + 86);
+
+    const cx = W * 0.66;
+    const hit = (t * 1.4) % 1;
+    const shake = hit > 0.45 && hit < 0.62 ? Math.sin(t * 60) * 4 : 0;
+    const n1 = cx - 58 + shake, n2 = cx + 58 + shake;
+
+    [-14, 0, 14].forEach(dy => {
+      ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.moveTo(n1 + 26, cy + dy); ctx.lineTo(n2 - 26, cy + dy); ctx.stroke();
+    });
+    drawAtom(n1, cy, 30, '#2563eb', 'N');
+    drawAtom(n2, cy, 30, '#2563eb', 'N');
+
+    const hy = hit < 0.5 ? lerp(58, cy - 36, easeInOut(hit * 2)) : lerp(cy - 36, 58, easeInOut((hit - 0.5) * 2));
+    ctx.font = '34px sans-serif'; ctx.fillText('🔨', cx, hy);
+    if (hit > 0.45 && hit < 0.62) {
+      ctx.fillStyle = '#ef4444'; ctx.font = 'bold 14px sans-serif';
+      ctx.fillText('💥 KHÔNG VỠ! QUÁ BỀN!', cx, cy - 58);
+    }
+    ctx.fillStyle = th.fg; ctx.font = 'bold 13px sans-serif';
+    ctx.fillText('Liên kết ba (N≡N) siêu bền → Trơ ở nhiệt độ thường!', cx, cy + 86);
+
+    setSubText('🔒 Nhớ đúng 2 hình này: Tròn xanh 78% không khí là N₂, và 3 thanh vàng N≡N đập không vỡ ⇒ N₂ cực kỳ trơ ở nhiệt độ thường!');
+
+  } else if (sub.s5_mode === 'redox') {
+    const p = easeInOut((cyc - 0.8) / 2.2);
+    const sep = lerp(54, 130, p);
+    const n1 = W/2 - sep, n2 = W/2 + sep;
+
+    if (p < 0.4) {
+      ctx.save(); ctx.globalAlpha = 1 - p / 0.4;
+      [-12, 0, 12].forEach(dy => {
+        ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.moveTo(n1 + 26, cy + dy); ctx.lineTo(n2 - 26, cy + dy); ctx.stroke();
+      });
+      ctx.restore();
+    }
+
+    const angL = [-2.3, 2.3, Math.PI], angR = [-0.84, 0.84, 0];
+    for (let i = 0; i < 3; i++) {
+      const lx = lerp(W*0.12 + i*26, n1 + Math.cos(angL[i])*42, p);
+      const ly = lerp(H - 58, cy + Math.sin(angL[i])*42, p);
+      if (p > 0.65) { ctx.strokeStyle = th.border; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(n1, cy); ctx.lineTo(lx, ly); ctx.stroke(); }
+      drawAtom(lx, ly, 12, '#0ea5e9', 'H');
+
+      const rx = lerp(W*0.88 - i*26, n2 + Math.cos(angR[i])*42, p);
+      const ry = lerp(H - 58, cy + Math.sin(angR[i])*42, p);
+      if (p > 0.65) { ctx.strokeStyle = th.border; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(n2, cy); ctx.lineTo(rx, ry); ctx.stroke(); }
+      drawAtom(rx, ry, 12, '#0ea5e9', 'H');
+    }
+
+    [n1, n2].forEach(nx => {
+      drawAtom(nx, cy, 26, p > 0.7 ? '#10b981' : '#2563eb', 'N');
+      roundRect(nx - 26, cy - 68, 52, 28, 8);
+      ctx.fillStyle = p > 0.65 ? '#ef4444' : '#64748b'; ctx.fill();
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 15px sans-serif';
+      ctx.fillText(p > 0.65 ? '−3 ↓' : '0', nx, cy - 54);
+    });
+
+    ctx.fillStyle = th.fg; ctx.font = 'bold 14px sans-serif';
+    ctx.fillText('N₂ + 3H₂  ⇌  2NH₃   (Tỉ lệ mol 1 : 3 : 2)', W/2, 34);
+    ctx.fillStyle = '#ef4444'; ctx.font = 'bold 14px sans-serif';
+    ctx.fillText('Số oxh N GIẢM (0 → −3)  ⇒  "O GIẢM": N₂ là chất OXI HÓA!', W/2, H - 24);
+
+    setSubText('🔥 Đếm số trên đầu chữ N: giảm từ 0 xuống −3! Nhớ câu thần chú "Khử tăng – O giảm" ⇒ N₂ là chất OXI HÓA (Câu 9, 10 Đề 3)!');
+
+  } else {
+    const p = easeInOut((cyc - 0.8) / 2.2);
+    const nx = W * 0.28, wx = W * 0.60, lx = W * 0.84;
+
+    const hOff = [[-32, 22], [0, 36], [32, 22]];
+    ctx.strokeStyle = th.border; ctx.lineWidth = 3;
+    hOff.forEach(([dx, dy]) => { ctx.beginPath(); ctx.moveTo(nx, cy); ctx.lineTo(nx + dx, cy + dy); ctx.stroke(); });
+    hOff.forEach(([dx, dy]) => drawAtom(nx + dx, cy + dy, 11, '#0ea5e9', 'H'));
+    drawAtom(nx, cy, 26, p > 0.8 ? '#2563eb' : '#10b981', 'N');
+
+    if (p < 0.82) {
+      const pulse = 5.5 + Math.sin(t * 10) * 1.5;
+      ctx.fillStyle = '#f59e0b';
+      ctx.beginPath(); ctx.arc(nx - 8, cy - 36, pulse, 0, Math.PI*2); ctx.fill();
+      ctx.beginPath(); ctx.arc(nx + 8, cy - 36, pulse, 0, Math.PI*2); ctx.fill();
+      ctx.font = 'bold 12px sans-serif'; ctx.fillText('🧲 Cặp e tự do', nx, cy - 56);
+    }
+
+    const hx = lerp(wx - 34, nx, p);
+    const hy = lerp(cy, cy - 38, p) - Math.sin(p * Math.PI) * 45;
+    ctx.strokeStyle = th.border; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(wx, cy); ctx.lineTo(wx + 32, cy + 16); ctx.stroke();
+    if (p < 0.2) { ctx.beginPath(); ctx.moveTo(wx, cy); ctx.lineTo(hx, hy); ctx.stroke(); }
+    if (p > 0.85) { ctx.beginPath(); ctx.moveTo(nx, cy); ctx.lineTo(hx, hy); ctx.stroke(); }
+    drawAtom(wx + 32, cy + 16, 11, '#0ea5e9', 'H');
+    drawAtom(wx, cy, 24, p > 0.5 ? '#2563eb' : '#ef4444', p > 0.5 ? 'OH⁻' : 'O');
+    drawAtom(hx, hy, 13, '#f59e0b', 'H⁺');
+
+    const blueP = clamp((p - 0.65) / 0.35, 0, 1);
+    roundRect(lx - 18, cy - 52, 36, 104, 8);
+    ctx.fillStyle = blueP > 0.4 ? '#2563eb' : '#a855f7';
+    ctx.fill();
+    ctx.strokeStyle = th.border; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = '#ffffff'; ctx.font = 'bold 12px sans-serif';
+    ctx.fillText(blueP > 0.4 ? 'XANH' : 'TÍM', lx, cy);
+    ctx.fillStyle = th.fg; ctx.font = 'bold 12px sans-serif';
+    ctx.fillText('Quỳ tím ẩm', lx, cy + 68);
+
+    ctx.fillStyle = th.fg; ctx.font = 'bold 14px sans-serif';
+    ctx.fillText('NH₃ + H₂O  ⇌  NH₄⁺ + OH⁻   (Vì sinh OH⁻ → Môi trường BASE)', W/2, H - 24);
+
+    setSubText('🧲 Đôi chấm vàng (cặp electron tự do) trên đầu N hút đứt H⁺ từ nước → để lại OH⁻ nhuộm giấy quỳ từ TÍM sang XANH rực! (Trả lời trọn vẹn Câu 18c Đề 3!)');
+  }
+}
+
+// ==================== MAIN LOOP ====================
+function tick(now) {
+  const dt = Math.min(0.05, (now - lastFrame) / 1000);
+  lastFrame = now;
+  if (!paused) sceneTime += dt;
+
+  const th = getTheme();
+  ctx.clearRect(0, 0, W, H);
+
+  if (curScene === 0) drawScene0(sceneTime, th);
+  else if (curScene === 1) drawScene1(sceneTime, th);
+  else if (curScene === 2) drawScene2(sceneTime, th);
+  else if (curScene === 3) drawScene3(sceneTime, th);
+  else if (curScene === 4) drawScene4(sceneTime, th);
+  else if (curScene === 5) drawScene5(sceneTime, th);
+
+  requestAnimationFrame(tick);
+}
+
+resize();
+goScene(0);
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
